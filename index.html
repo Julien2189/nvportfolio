@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+ <style>
+    
+        :root {
+            --background: #124177 ;
+            --header: #111827 ;
+            --font: #DDD0FF  ; 
+            --dark:#0A0E1A ;
+        }
+         * {
+            margin: 0; 
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: var(--background);
+            font-family: 'Times New Roman', Times, serif;
+            color: var(--font);
+        }
+        h1 {
+            color: #124177;
+        }
+       .main {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    background: var(--font);
+}
+        .container {
+            display: flex;
+            flex-direction: column;
+           
+        }
+        header {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            min-height: 70px;      
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+        .header{
+            display: flex;
+            flex-direction: row;
+            width: 100%;
+            height: 50px;
+            justify-content: space-around;
+            align-items: center;
+            text-align: center;
+        }
+        nav{
+            display: flex;
+            flex-direction: row;
+            justify-content: space-around;
+            align-items: center;
+            gap:10px ;
+            width: 100%;
+        }
+        a {
+            text-decoration: none;
+            transition: 1s;
+            color: var(--font);
+            padding: 10px;
+        }
+        a:hover {
+            color: brown;
+            transition: 1s;
+        }
+        main {
+    background-color: #124177;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    text-align: center;
+    margin-top: 10px;
+    padding: 20px;
+}
+
+       .rangement {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    justify-items: center;
+    gap: 20px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.carte {
+    width: 90%;
+    min-height: 250px;
+    background-color: rgba(0, 0, 0, 0.5);
+    color: var(--font);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border-radius: 10px;
+    margin-top: 30px;padding: 10px;
+   
+}
+        .image {
+         
+            border-radius: 1%;
+            background-image: url("vuesoleil1.jpg");
+            background-size: cover;
+              background-position: center;
+              width: 100%;
+        }
+        .panneau {
+            width: 100%;
+            height: 100vh;
+             background-color: rgba(0, 12, 0, 0.5);
+             display: flex;
+             justify-content: center;
+             align-items: center;
+        }
+
+        .card {
+            height: 50%;
+            width: 50%;
+            background-color: rgba(0, 0, 0, 0.5);
+            color: var(--font);
+            justify-content: center;
+            display: flex;
+            flex-direction:column ;
+            align-items: center;
+            text-align: center;
+            border-radius: 3%;
+        }
+        .ProjetCarte {
+            width: 80%;
+    min-height: 250px;
+    background-color: rgba(0, 0, 0, 0.5);
+    color: var(--font);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border-radius: 10px;
+    margin-top: 30px;padding: 10px;
+        }
+        .projet { 
+            width: 100%;
+            height: 100%;
+            border: 1px solid black;
+            display: flex; 
+            flex-direction: column;
+
+        }
+        .projet-card {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+        }
+        aside {
+            display: flex;
+            flex-direction: column;
+            justify-content: start;
+            align-items: center;
+            margin: 10px;
+            padding: 10px;
+            border: 1px solid black;
+            max-height: 40%;
+        }
+      
+        aside a 
+         {
+            color: #111827;
+          
+        }
+        aside h2 {
+            border: 1px solid blue;
+            background-color: blue;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+           
+
+        }
+        
+        .carte ul li {
+            padding: 10px;
+        }
+        main  {
+            gap: 10px;
+            padding: 10px;
+            margin: 10px ;
+        }
+        .carte {
+             gap: 10px;
+            padding: 10px;
+            margin: 10px ;
+        }
+        footer{
+            background-color: rgb(22, 172, 72);
+            width: 100%;
+        }
+ 
+ </style>
+    
+</head>
+<body>
+    <div class="container">
+  <div class="image">
+    <header>
+      <div class="header">
+        <a href="#">JLQ Développement.fr</a>
+      </div>
+
+      <nav>
+        <a href="#">Accueil</a>
+        <a href="#">Services</a>
+        <a href="#">Technologie</a>
+        <a href="#">Projets</a>
+        <a href="#">À propos</a>
+        <a href="#">Contact</a>
+      </nav>
+    </header>
+    <div class="panneau">
+        <div class="card">
+            <h1> JLQ Développement</h1>
+            <p>Développeur JavaScript Front-End
+Transformez vos idées en applications web modernes </p>
+<p>Développeur passionné spécialisé en JavaScript, et TensorFlow.js. 
+        Je crée des applications web innovantes, des templates premium et des
+         solutions sur mesure pour donner vie à vos projets digitaux. </p>
+        </div>
+    </div>
+    </div>
+    <div class="main">
+      <main>
+        <h2>Mes Services de Développement</h2>
+        <p>Des solutions web sur mesure pour concrétiser vos projets,
+             du simple site vitrine aux applications complexes avec intelligence
+              artificielle.</p>
+        <div class="rangement">
+            <div class="carte">
+                <h3>Développement Front-End</h3>
+                <p>Création d'interfaces web modernes avec HTML5, CSS3 et JavaScript. Sites vitrines, 
+                landing pages et applications web avec design premium.</p>
+                    <ul>
+                        <li> Design responsive & mobile-first</li>
+                        <li> Animations et effets modernes</li>
+                        <li> Performance optimisée</li>
+                        <li> Code propre et maintenable</li>
+                    </ul>
+            </div>
+            <div class="carte">
+                    <h3>Templates & Dashboards Premium</h3>
+                    <p>Création de templates HTML/CSS/JS professionnels 
+                    et dashboards administratifs avec design cyberpunk
+                     et glassmorphism.</p>
+                         <ul>
+                            <li> Design moderne et tendance</li>
+                            <li> Documentation complète</li>
+                            <li> Facilement personnalisable</li>
+                        </ul>
+            </div>
+            <div class="carte"> 
+                <h3>Développement WordPress</h3>
+                <p>Sites WordPress personnalisés avec développement
+                 de plugins sur mesure pour répondre à vos besoins spécifiques.</p>
+                    <ul>
+                        <li> Thèmes personnalisés</li>
+                        <li> Plugins sur mesure</li>
+                        <li> Optimisation SEO</li>
+                     </ul>
+            </div>
+            <div class="carte">
+                <h3>Solutions IA avec TensorFlow.js</h3>
+                <p>Intégration d'intelligence artificielle dans vos applications web.
+                     Prédictions,
+                    analyse de données et machine learning côté client.</p>
+                    <ul>
+                        <li> Modèles de prédiction</li>
+                        <li>Analyse en temps réel</li>
+                        <li> Trading bots & finance</li>
+                    </ul>
+            </div>
+            <div class="carte">
+                <h3>Applications Angular</h3>
+                <p>Développement d'applications web dynamiques, structurées et performantes
+                     avec Angular. Architecture modulaire,
+                     composants réutilisables et intégration d'API modernes.</p>
+                <ul>
+                    <li> Single Page Applications</li>
+                    <li> Node.js & Express</li>
+                    <li> Architecture modulaire</li>
+                    <li> Intégration API REST</li>
+                </ul>
+            </div>
+            <div class="carte">
+                <h3>Développement Back-End</h3>
+                <p>En formation Node.js - Prochainement disponible pour créer des API REST, 
+                    gérer des bases de données et développer des applications complètes.</p>
+                <ul>
+                    <li> API REST & GraphQL</li>
+                    <li> Bases de données SQL/NoSQL</li>
+                </ul>
+            </div>
+       </div>
+       <div class="ProjetCarte">
+        <h3>Vous avez un projet en tête ?</h3>
+        <p>Discutons ensemble de votre projet et trouvons 
+            la meilleure solution pour le réaliser.</p>
+            <button>Demander un devis gratuit</button>
+       </div>
+
+       <div class="projet">
+        <h3>Mes Projets & Réalisations</h3>
+        <p>Découvrez une sélection de mes projets web, des applications
+             pratiques aux solutions innovantes avec intelligence artificielle. </p>
+       <div class="projet-card">
+             <div class="card">
+                <h3>TechFutur</h3>
+                <p>Actualité IA, technologie et géopolitique tech Analyses, guides et décryptages
+                     sur l’intelligence artificielle, la technologie, le développement web, la 
+                     cybersécurité, 
+                    le hardware et les grandes tensions géopolitiques du numérique.</p>
+                    <div>
+                    <span>Html</span>
+                    <span>Css</span>
+                    <span>JavaScript</span>
+                    </div>
+                    <a href="#">Visiter le site</a>
+             </div>
+             <div class="card">
+                <h3>apprendre-javascript.fr</h3>
+                <p>Apprendre HTML CSS JavaScript et TypeScript Tous les éléments HTML, 
+                    propriétés CSS, cours JavaScript et 
+                    TypeScript avec exemples dépliants et explications détaillées</p>
+                    <div>
+                    <span>Html</span>
+                    <span>Css</span>
+                    <span>JavaScript</span>
+                    </div>
+                    <a href="#">Visiter le site</a>
+             </div>
+             <div class="card">
+                <h3>Tutoriel-pic.fr</h3>
+                <p>📚 Guides & Outils Guides pour débutants, outils et références
+                     Électronique, langage C, comparatifs de plateformes, programmateurs et IDE —
+                     tout ce qu'il faut savoir avant de coder.</p>
+                     <div>
+                        <span>Html</span>
+                        <span>Css</span>
+                        <span>JavaScript</span>
+                     </div>
+                     <a href="#">Visiter le site</a>
+             </div>
+             <div class="card">
+                <h3>MenuTime</h3>
+                <p>Application WordPress de planification de repas avec création
+                     de recettes personnalisées, planning hebdomadaire et génération automatique 
+                     de listes de courses.
+                     Plugin PHP sur mesure avec export PDF.</p>
+                     <div>
+                        <span>Javascript</span>
+                        <span>Wordpress</span>
+                        <span>Php</span>
+                        <span>PDF Export</span>
+                     </div>
+                     <a href="#">Visiter le site</a>
+             </div>
+             <div class="card">
+                <h3>MonBibiTime</h3>
+                <p>Application de suivi des biberons et changes pour bébé. 
+                    Suivi quotidien, statistiques, récapitulatif journalier
+                     et export PDF. 
+                    Données sauvegardées localement avec LocalStorage.</p>
+                     <div>
+                        <span>Javascript</span>
+                        <span>Wordpress</span>
+                        <span>Php</span>
+                        <span>PDF Export</span>
+                     </div>
+                     <a href="#">Visiter le site</a>
+             </div>
+              <div class="card">
+                <h3>JS-Methodes</h3>
+                <p>Pense-bête interactif pour développeurs JavaScript avec
+                     documentation des méthodes JavaScript natives et 
+                     introduction aux bases de TensorFlow.js.
+                     Outil d'apprentissage avec exemples de code.</p>
+                     <div>
+                        <span>Javascript</span>
+                        <span>Wordpress</span>
+                        <span>Php</span>
+                        <span>PDF Export</span>
+                     </div>
+                     <a href="#">Visiter le site</a>
+             </div>
+       </div>
+       </div>
+
+      </main>
+      <!--
+    
+      <aside>
+        <h2>Sommaire</h2>
+        <a href="#">Accueil</a>
+        <a href="#">Services</a>
+        <a href="#">Technologie</a>
+        <a href="#">Projets</a>
+        <a href="#">À propos</a>
+        <a href="#">Contact</a>
+      </aside>
+    
+  -->
+    <footer>
+      <h3>cash</h3>
+    </footer>
+    </div>
+    </div>
+</body>
+</html>

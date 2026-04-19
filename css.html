@@ -1,0 +1,2102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Référence CSS Complète</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=JetBrains+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-dim: #8a6f2e;
+    --bg: #0a0a0b;
+    --surface: #111114;
+    --surface2: #18181d;
+    --surface3: #1f1f26;
+    --border: #2a2a35;
+    --text: #e2e0d8;
+    --text-muted: #8a8880;
+    --text-dim: #555450;
+    --accent: #c9a84c;
+    --red: #c94c4c;
+    --blue: #4c8cc9;
+    --green: #4cc97a;
+    --purple: #9b4cc9;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+     background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  line-height: 1.7;
+  min-height: 100vh;
+  overflow-x: hidden;
+  }
+
+  /* ========== SIDEBAR ========== */
+  #sidebar {
+     width: 280px;
+  height: 100vh; /* important */
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  position: fixed;
+  top: 0;
+  left: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  z-index: 100;
+  padding-bottom: 40px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-gutter: stable;
+  }
+
+ #sidebar::-webkit-scrollbar { width: 6px; }
+#sidebar::-webkit-scrollbar-track { background: transparent; }
+#sidebar::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
+}
+
+
+  .sidebar-header {
+    padding: 32px 24px 24px;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: var(--surface);
+    z-index: 1;
+  }
+
+  .sidebar-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+    letter-spacing: 0.05em;
+  }
+
+  .sidebar-header p {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .nav-group { padding: 8px 0; }
+
+  .nav-group-title {
+    padding: 10px 24px 4px;
+    font-size: 0.62rem;
+    color: var(--gold-dim);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 24px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.8rem;
+    transition: all 0.2s;
+    border-left: 2px solid transparent;
+  }
+
+  .nav-link:hover {
+    color: var(--gold-light);
+    border-left-color: var(--gold);
+    background: rgba(201,168,76,0.04);
+  }
+
+  .nav-link .dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--text-dim);
+    flex-shrink: 0;
+    transition: background 0.2s;
+  }
+
+  .nav-link:hover .dot { background: var(--gold); }
+
+  /* ========== MAIN ========== */
+  #main {
+   margin-left: 280px;
+  width: calc(100% - 280px);
+  min-height: 100vh;
+  padding: 0 0 80px;
+  }
+
+  /* ========== HERO ========== */
+  .hero {
+    padding: 80px 72px 60px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(135deg, var(--surface) 0%, var(--bg) 60%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: 'CSS';
+    position: absolute;
+    right: -20px; top: -30px;
+    font-family: 'Playfair Display', serif;
+    font-size: 14rem;
+    color: rgba(201,168,76,0.04);
+    font-weight: 700;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    border: 1px solid var(--gold-dim);
+    color: var(--gold);
+    font-size: 0.68rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 2px;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.2rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--text);
+    margin-bottom: 16px;
+  }
+
+  .hero h1 span { color: var(--gold); }
+
+  .hero p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    max-width: 560px;
+  }
+
+  .stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 36px;
+  }
+
+  .stat-item { }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  .stat-label {
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ========== SECTIONS ========== */
+  .section {
+    padding: 60px 72px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+
+  .section-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    color: rgba(201,168,76,0.15);
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .section-title-wrap {}
+
+  .section-category {
+    font-size: 0.62rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    margin-bottom: 4px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.7rem;
+    color: var(--text);
+  }
+
+  .section-title span { color: var(--gold); }
+
+  /* ========== PROPERTY GRID ========== */
+  .prop-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 16px;
+  }
+
+  .prop-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 22px;
+    transition: border-color 0.2s, background 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .prop-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--gold);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .prop-card:hover {
+    border-color: var(--gold-dim);
+    background: var(--surface3);
+  }
+
+  .prop-card:hover::before { opacity: 1; }
+
+  .prop-name {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--gold-light);
+    font-weight: 500;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .prop-badge {
+    font-size: 0.58rem;
+    padding: 2px 7px;
+    border-radius: 3px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  .badge-layout { background: rgba(76,140,201,0.15); color: var(--blue); }
+  .badge-typo   { background: rgba(201,168,76,0.12); color: var(--gold); }
+  .badge-color  { background: rgba(155,76,201,0.15); color: var(--purple); }
+  .badge-anim   { background: rgba(76,201,122,0.12); color: var(--green); }
+  .badge-box    { background: rgba(201,76,76,0.15); color: var(--red); }
+  .badge-misc   { background: rgba(138,136,128,0.15); color: var(--text-muted); }
+
+  .prop-desc {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 12px;
+  }
+
+  .prop-example {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 10px 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    line-height: 1.7;
+  }
+
+  .prop-example .key { color: #4c8cc9; }
+  .prop-example .val { color: #c97a4c; }
+  .prop-example .comment { color: #444; font-style: italic; }
+
+  /* ========== VALEURS TABLE ========== */
+  .values-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 0.78rem;
+  }
+
+  .values-table th {
+    text-align: left;
+    padding: 8px 12px;
+    color: var(--gold-dim);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 0.65rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .values-table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid rgba(42,42,53,0.5);
+    color: var(--text-muted);
+    vertical-align: top;
+  }
+
+  .values-table td:first-child {
+    font-family: 'JetBrains Mono', monospace;
+    color: #c97a4c;
+    font-size: 0.75rem;
+  }
+
+  .values-table tr:last-child td { border-bottom: none; }
+
+  /* ========== FULL-WIDTH CARD ========== */
+  .prop-card.full {
+    grid-column: 1 / -1;
+  }
+
+  /* ========== DEMO LIVE ========== */
+  .demo-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 16px;
+    margin-top: 12px;
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+
+  /* ========== DIVIDER ========== */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+    margin: 0 72px;
+    opacity: 0.4;
+  }
+
+  /* ========== SCROLL TOP ========== */
+  .scroll-top {
+    position: fixed;
+    bottom: 32px; right: 32px;
+    width: 40px; height: 40px;
+    background: var(--surface2);
+    border: 1px solid var(--gold-dim);
+    color: var(--gold);
+    font-size: 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    text-decoration: none;
+    z-index: 999;
+  }
+
+  .scroll-top:hover { background: var(--gold); color: var(--bg); }
+
+  /* ========== RESPONSIVE ========== */
+ @media (max-width: 900px) {
+  #sidebar { display: none; }
+  #main {
+    margin-left: 0;
+    width: 100%;
+  }
+  .hero, .section { padding: 40px 24px; }
+  .prop-grid { grid-template-columns: 1fr; }
+  .section-num { font-size: 2.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div class="sidebar-header">
+    <h1>Référence CSS</h1>
+    <p>Guide Complet</p>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-title">Fondamentaux</div>
+    <a href="#selecteurs" class="nav-link"><span class="dot"></span>Sélecteurs</a>
+    <a href="#cascade" class="nav-link"><span class="dot"></span>Cascade & Spécificité</a>
+    <a href="#variables" class="nav-link"><span class="dot"></span>Variables CSS</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-title">Modèle de boîte</div>
+    <a href="#box" class="nav-link"><span class="dot"></span>Box Model</a>
+    <a href="#dimensions" class="nav-link"><span class="dot"></span>Dimensions</a>
+    <a href="#overflow" class="nav-link"><span class="dot"></span>Overflow</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-title">Mise en page</div>
+    <a href="#display" class="nav-link"><span class="dot"></span>Display</a>
+    <a href="#position" class="nav-link"><span class="dot"></span>Position</a>
+    <a href="#flexbox" class="nav-link"><span class="dot"></span>Flexbox</a>
+    <a href="#grid" class="nav-link"><span class="dot"></span>CSS Grid</a>
+    <a href="#float" class="nav-link"><span class="dot"></span>Float & Clear</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-title">Typographie</div>
+    <a href="#font" class="nav-link"><span class="dot"></span>Police & Fonte</a>
+    <a href="#text" class="nav-link"><span class="dot"></span>Texte</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-title">Couleurs & Visuels</div>
+    <a href="#couleurs" class="nav-link"><span class="dot"></span>Couleurs</a>
+    <a href="#background" class="nav-link"><span class="dot"></span>Arrière-plans</a>
+    <a href="#border" class="nav-link"><span class="dot"></span>Bordures</a>
+    <a href="#ombre" class="nav-link"><span class="dot"></span>Ombres</a>
+    <a href="#filtres" class="nav-link"><span class="dot"></span>Filtres & Effets</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-title">Animations</div>
+    <a href="#transitions" class="nav-link"><span class="dot"></span>Transitions</a>
+    <a href="#animations" class="nav-link"><span class="dot"></span>Animations</a>
+    <a href="#transform" class="nav-link"><span class="dot"></span>Transformations</a>
+  </div>
+
+  <div class="nav-group">
+    <div class="nav-group-title">Avancé</div>
+    <a href="#pseudo" class="nav-link"><span class="dot"></span>Pseudo-classes</a>
+    <a href="#pseudo-el" class="nav-link"><span class="dot"></span>Pseudo-éléments</a>
+    <div class="nav-group">
+  <div class="nav-group-title">Compléments</div>
+  <a href="#unites" class="nav-link"><span class="dot"></span>Unités CSS</a>
+  <a href="#centrage" class="nav-link"><span class="dot"></span>Centrage</a>
+  <a href="#supports" class="nav-link"><span class="dot"></span>@supports</a>
+  <a href="#accessibilite" class="nav-link"><span class="dot"></span>Accessibilité CSS</a>
+
+    <a href="#media" class="nav-link"><span class="dot"></span>Media Queries</a>
+    <a href="#divers" class="nav-link"><span class="dot"></span>Divers</a>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-tag">Documentation Française</div>
+    <h1>Tous les éléments<br><span>CSS</span> expliqués</h1>
+    <p>Une référence complète de toutes les propriétés CSS, organisée par catégorie, avec des exemples concrets et des explications en français.</p>
+    <div class="stats">
+      <div class="stat-item">
+        <div class="stat-num">200+</div>
+        <div class="stat-label">Propriétés</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">15</div>
+        <div class="stat-label">Catégories</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">En Français</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ===== 1. SÉLECTEURS ===== -->
+  <section class="section" id="selecteurs">
+    <div class="section-header">
+      <div class="section-num">01</div>
+      <div class="section-title-wrap">
+        <div class="section-category">Fondamentaux</div>
+        <div class="section-title">Les <span>Sélecteurs</span></div>
+      </div>
+    </div>
+    <div class="prop-grid">
+
+      <div class="prop-card full">
+        <div class="prop-name">Sélecteur universel, de type, classe, ID</div>
+        <div class="prop-desc">Les sélecteurs permettent de cibler des éléments HTML pour leur appliquer des styles. Ils sont la base de tout CSS.</div>
+        <table class="values-table">
+          <thead><tr><th>Sélecteur</th><th>Description</th><th>Exemple</th></tr></thead>
+          <tbody>
+            <tr><td>*</td><td>Tous les éléments (universel)</td><td>* { margin: 0; }</td></tr>
+            <tr><td>div</td><td>Tous les éléments &lt;div&gt; (type)</td><td>div { color: red; }</td></tr>
+            <tr><td>.classe</td><td>Éléments avec class="classe"</td><td>.btn { padding: 8px; }</td></tr>
+            <tr><td>#id</td><td>L'élément avec id="id"</td><td>#header { height: 60px; }</td></tr>
+            <tr><td>div, p</td><td>Sélection multiple (virgule)</td><td>div, p { color: white; }</td></tr>
+            <tr><td>div p</td><td>Descendant : tout &lt;p&gt; dans un &lt;div&gt;</td><td>div p { font-size: 14px; }</td></tr>
+            <tr><td>div > p</td><td>Enfant direct uniquement</td><td>ul > li { list-style: none; }</td></tr>
+            <tr><td>div + p</td><td>Frère adjacent (juste après)</td><td>h2 + p { margin-top: 0; }</td></tr>
+            <tr><td>div ~ p</td><td>Tous les frères suivants</td><td>h2 ~ p { color: gray; }</td></tr>
+            <tr><td>[attr]</td><td>Élément ayant cet attribut</td><td>[disabled] { opacity: 0.5; }</td></tr>
+            <tr><td>[attr="val"]</td><td>Attribut égal à la valeur</td><td>[type="text"] { border: 1px; }</td></tr>
+            <tr><td>[attr^="val"]</td><td>Attribut commençant par val</td><td>[href^="https"] { color: green; }</td></tr>
+            <tr><td>[attr$="val"]</td><td>Attribut finissant par val</td><td>[src$=".png"] { border: 0; }</td></tr>
+            <tr><td>[attr*="val"]</td><td>Attribut contenant val</td><td>[class*="btn"] { cursor: pointer; }</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ===== 2. CASCADE & SPÉCIFICITÉ ===== -->
+  <section class="section" id="cascade">
+    <div class="section-header">
+      <div class="section-num">02</div>
+      <div class="section-title-wrap">
+        <div class="section-category">Fondamentaux</div>
+        <div class="section-title">Cascade & <span>Spécificité</span></div>
+      </div>
+    </div>
+    <div class="prop-grid">
+
+      <div class="prop-card">
+        <div class="prop-name">Spécificité <span class="prop-badge badge-misc">calcul</span></div>
+        <div class="prop-desc">La spécificité détermine quelle règle CSS est appliquée quand plusieurs règles ciblent le même élément. Elle est calculée en 3 niveaux :</div>
+        <table class="values-table">
+          <thead><tr><th>Niveau</th><th>Valeur</th><th>Exemple</th></tr></thead>
+          <tbody>
+            <tr><td>Inline style</td><td>1000</td><td>style="color:red"</td></tr>
+            <tr><td>ID</td><td>100</td><td>#header</td></tr>
+            <tr><td>Classe, attribut, pseudo-classe</td><td>10</td><td>.btn, [type], :hover</td></tr>
+            <tr><td>Élément, pseudo-élément</td><td>1</td><td>div, ::before</td></tr>
+            <tr><td>!important</td><td>Priorité absolue</td><td>color: red !important;</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-name">!important <span class="prop-badge badge-misc">priorité</span></div>
+        <div class="prop-desc">Force l'application d'une règle CSS, même si d'autres règles plus spécifiques existent. À utiliser avec parcimonie.</div>
+        <div class="prop-example">
+          <span class="key">color</span>: <span class="val">red !important</span>; <span class="comment">/* Priorité absolue */</span><br>
+          <span class="comment">/* Écrase toute autre règle color */</span>
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-name">Héritage <span class="prop-badge badge-misc">inherit</span></div>
+        <div class="prop-desc">Certaines propriétés CSS sont héritées par les éléments enfants (color, font-size, etc.). D'autres non (margin, padding, border).</div>
+        <div class="prop-example">
+          <span class="key">color</span>: <span class="val">inherit</span>; <span class="comment">/* Hérite du parent */</span><br>
+          <span class="key">color</span>: <span class="val">initial</span>; <span class="comment">/* Valeur par défaut */</span><br>
+          <span class="key">color</span>: <span class="val">unset</span>;   <span class="comment">/* Annule la règle */</span><br>
+          <span class="key">all</span>: <span class="val">revert</span>;    <span class="comment">/* Remet tout à zéro */</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ===== 3. VARIABLES CSS ===== -->
+  <section class="section" id="variables">
+    <div class="section-header">
+      <div class="section-num">03</div>
+      <div class="section-title-wrap">
+        <div class="section-category">Fondamentaux</div>
+        <div class="section-title">Variables <span>CSS</span></div>
+      </div>
+    </div>
+    <div class="prop-grid">
+
+      <div class="prop-card full">
+        <div class="prop-name">--custom-property / var() <span class="prop-badge badge-misc">CSS Custom Properties</span></div>
+        <div class="prop-desc">Les variables CSS (propriétés personnalisées) permettent de stocker des valeurs réutilisables dans tout le document. Déclarées avec <code>--</code> et utilisées avec <code>var()</code>.</div>
+        <div class="prop-example">
+          <span class="comment">/* Déclaration dans :root (portée globale) */</span><br>
+          :root {<br>
+          &nbsp;&nbsp;<span class="key">--couleur-primaire</span>: <span class="val">#c9a84c</span>;<br>
+          &nbsp;&nbsp;<span class="key">--espacement</span>: <span class="val">16px</span>;<br>
+          &nbsp;&nbsp;<span class="key">--police</span>: <span class="val">'Playfair Display', serif</span>;<br>
+          }<br><br>
+          <span class="comment">/* Utilisation */</span><br>
+          .bouton {<br>
+          &nbsp;&nbsp;<span class="key">color</span>: <span class="val">var(--couleur-primaire)</span>;<br>
+          &nbsp;&nbsp;<span class="key">padding</span>: <span class="val">var(--espacement)</span>;<br>
+          &nbsp;&nbsp;<span class="key">font-family</span>: <span class="val">var(--police, sans-serif)</span>; <span class="comment">/* valeur de repli */</span><br>
+          }
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ===== 4. BOX MODEL ===== -->
+  <section class="section" id="box">
+    <div class="section-header">
+      <div class="section-num">04</div>
+      <div class="section-title-wrap">
+        <div class="section-category">Modèle de boîte</div>
+        <div class="section-title">Box <span>Model</span></div>
+      </div>
+    </div>
+    <div class="prop-grid">
+
+      <div class="prop-card">
+        <div class="prop-name">margin <span class="prop-badge badge-box">espacement</span></div>
+        <div class="prop-desc">Espace extérieur autour d'un élément. Transparent, ne prend pas la couleur de fond. Accepte des valeurs négatives.</div>
+        <div class="prop-example">
+          <span class="key">margin</span>: <span class="val">16px</span>;              <span class="comment">/* tous les côtés */</span><br>
+          <span class="key">margin</span>: <span class="val">10px 20px</span>;         <span class="comment">/* haut/bas gauche/droite */</span><br>
+          <span class="key">margin</span>: <span class="val">5px 10px 15px 20px</span>; <span class="comment">/* haut droite bas gauche */</span><br>
+          <span class="key">margin</span>: <span class="val">0 auto</span>;            <span class="comment">/* centrage horizontal */</span><br>
+          <span class="key">margin-top</span>: <span class="val">-10px</span>;          <span class="comment">/* valeur négative */</span>
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-name">padding <span class="prop-badge badge-box">espacement</span></div>
+        <div class="prop-desc">Espace intérieur entre le contenu et la bordure. Hérite la couleur de fond. Même syntaxe raccourcie que margin.</div>
+        <div class="prop-example">
+          <span class="key">padding</span>: <span class="val">16px</span>;<br>
+          <span class="key">padding</span>: <span class="val">12px 24px</span>;<br>
+          <span class="key">padding-top</span>: <span class="val">8px</span>;<br>
+          <span class="key">padding-right</span>: <span class="val">16px</span>;<br>
+          <span class="key">padding-bottom</span>: <span class="val">8px</span>;<br>
+          <span class="key">padding-left</span>: <span class="val">16px</span>;
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-name">box-sizing <span class="prop-badge badge-box">modèle</span></div>
+        <div class="prop-desc">Définit comment la largeur et la hauteur totales d'un élément sont calculées. <code>border-box</code> est la valeur recommandée en développement moderne.</div>
+        <div class="prop-example">
+          <span class="key">box-sizing</span>: <span class="val">content-box</span>; <span class="comment">/* défaut: padding/border s'ajoutent */</span><br>
+          <span class="key">box-sizing</span>: <span class="val">border-box</span>;  <span class="comment">/* padding/border inclus dans la taille */</span><br><br>
+          <span class="comment">/* Bonne pratique globale */</span><br>
+          * { <span class="key">box-sizing</span>: <span class="val">border-box</span>; }
+        </div>
+      </div>
+
+      <div class="prop-card" id="dimensions">
+        <div class="prop-name">width / height <span class="prop-badge badge-box">dimensions</span></div>
+        <div class="prop-desc">Définissent la largeur et la hauteur d'un élément. Acceptent des valeurs fixes, relatives ou des fonctions CSS.</div>
+        <div class="prop-example">
+          <span class="key">width</span>: <span class="val">300px</span>;     <span class="comment">/* valeur fixe */</span><br>
+          <span class="key">width</span>: <span class="val">50%</span>;       <span class="comment">/* % du parent */</span><br>
+          <span class="key">width</span>: <span class="val">100vw</span>;      <span class="comment">/* viewport width */</span><br>
+          <span class="key">width</span>: <span class="val">auto</span>;       <span class="comment">/* calculé automatiquement */</span><br>
+          <span class="key">width</span>: <span class="val">fit-content</span>; <span class="comment">/* s'adapte au contenu */</span><br>
+          <span class="key">width</span>: <span class="val">min-content</span>;  <span class="comment">/* largeur minimale */</span><br>
+          <span class="key">width</span>: <span class="val">max-content</span>;  <span class="comment">/* largeur maximale */</span>
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-name">min-width / max-width / min-height / max-height <span class="prop-badge badge-box">limites</span></div>
+        <div class="prop-desc">Définissent des contraintes min/max sur les dimensions. Très utiles pour le design responsive.</div>
+        <div class="prop-example">
+          <span class="key">min-width</span>: <span class="val">200px</span>;<br>
+          <span class="key">max-width</span>: <span class="val">1200px</span>;<br>
+          <span class="key">min-height</span>: <span class="val">100vh</span>;<br>
+          <span class="key">max-height</span>: <span class="val">400px</span>;<br><br>
+          <span class="comment">/* Fonction clamp() : min, idéal, max */</span><br>
+          <span class="key">width</span>: <span class="val">clamp(200px, 50%, 800px)</span>;
+        </div>
+      </div>
+
+      <div class="prop-card" id="overflow">
+        <div class="prop-name">overflow <span class="prop-badge badge-box">contenu</span></div>
+        <div class="prop-desc">Contrôle ce qui se passe quand le contenu dépasse les limites de la boîte.</div>
+        <div class="prop-example">
+          <span class="key">overflow</span>: <span class="val">visible</span>;  <span class="comment">/* défaut, déborde */</span><br>
+          <span class="key">overflow</span>: <span class="val">hidden</span>;   <span class="comment">/* masque le dépassement */</span><br>
+          <span class="key">overflow</span>: <span class="val">scroll</span>;   <span class="comment">/* scrollbar toujours visible */</span><br>
+          <span class="key">overflow</span>: <span class="val">auto</span>;     <span class="comment">/* scrollbar si nécessaire */</span><br>
+          <span class="key">overflow-x</span>: <span class="val">hidden</span>;  <span class="comment">/* axe horizontal */</span><br>
+          <span class="key">overflow-y</span>: <span class="val">scroll</span>;  <span class="comment">/* axe vertical */</span><br>
+          <span class="key">overflow</span>: <span class="val">clip</span>;     <span class="comment">/* masque sans scrollbar */</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ===== 5. DISPLAY ===== -->
+  <section class="section" id="display">
+    <div class="section-header">
+      <div class="section-num">05</div>
+      <div class="section-title-wrap">
+        <div class="section-category">Mise en page</div>
+        <div class="section-title">Display <span>&amp; Visibility</span></div>
+      </div>
+    </div>
+    <div class="prop-grid">
+
+      <div class="prop-card full">
+        <div class="prop-name">display <span class="prop-badge badge-layout">layout</span></div>
+        <div class="prop-desc">Définit le type de rendu d'un élément. C'est la propriété la plus importante pour la mise en page.</div>
+        <table class="values-table">
+          <thead><tr><th>Valeur</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td>block</td><td>Prend toute la largeur disponible, commence sur une nouvelle ligne (div, p, h1…)</td></tr>
+            <tr><td>inline</td><td>S'intègre dans le flux de texte, pas de largeur/hauteur (span, a, em…)</td></tr>
+            <tr><td>inline-block</td><td>Comme inline mais accepte width/height/margin/padding</td></tr>
+            <tr><td>none</td><td>Masque l'élément et supprime son espace dans le DOM</td></tr>
+            <tr><td>flex</td><td>Active le mode Flexbox sur le conteneur</td></tr>
+            <tr><td>inline-flex</td><td>Flexbox mais l'élément se comporte comme inline</td></tr>
+            <tr><td>grid</td><td>Active le mode CSS Grid sur le conteneur</td></tr>
+            <tr><td>inline-grid</td><td>Grid mais l'élément se comporte comme inline</td></tr>
+            <tr><td>table</td><td>Se comporte comme un tableau HTML</td></tr>
+            <tr><td>contents</td><td>L'élément disparaît, ses enfants restent dans le flux</td></tr>
+            <tr><td>list-item</td><td>Se comporte comme un &lt;li&gt; avec marqueur</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-name">visibility <span class="prop-badge badge-layout">visibilité</span></div>
+        <div class="prop-desc">Masque un élément visuellement sans supprimer son espace (contrairement à <code>display: none</code>).</div>
+        <div class="prop-example">
+          <span class="key">visibility</span>: <span class="val">visible</span>;  <span class="comment">/* visible (défaut) */</span><br>
+          <span class="key">visibility</span>: <span class="val">hidden</span>;   <span class="comment">/* invisible, espace conservé */</span><br>
+          <span class="key">visibility</span>: <span class="val">collapse</span>; <span class="comment">/* pour les lignes de tableau */</span>
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-name">opacity <span class="prop-badge badge-layout">visibilité</span></div>
+        <div class="prop-desc">Définit la transparence d'un élément (0 = invisible, 1 = opaque). Affecte l'élément ET ses enfants. L'élément reste dans le flux.</div>
+        <div class="prop-example">
+          <span class="key">opacity</span>: <span class="val">1</span>;    <span class="comment">/* totalement opaque */</span><br>
+          <span class="key">opacity</span>: <span class="val">0.5</span>;  <span class="comment">/* semi-transparent */</span><br>
+          <span class="key">opacity</span>: <span class="val">0</span>;    <span class="comment">/* invisible (mais cliquable!) */</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ===== 6. POSITION ===== -->
+  <section class="section" id="position">
+    <div class="section-header">
+      <div class="section-num">06</div>
+      <div class="section-title-wrap">
+        <div class="section-category">Mise en page</div>
+        <div class="section-title">Position <span>&amp; Z-index</span></div>
+      </div>
+    </div>
+    <div class="prop-grid">
+
+      <div class="prop-card full">
+        <div class="prop-name">position <span class="prop-badge badge-layout">positionnement</span></div>
+        <div class="prop-desc">Définit le schéma de positionnement d'un élément. Les propriétés <code>top</code>, <code>right</code>, <code>bottom</code>, <code>left</code> s'appliquent ensuite selon la valeur choisie.</div>
+        <table class="values-table">
+          <thead><tr><th>Valeur</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td>static</td><td>Défaut. Suit le flux normal du document. top/left etc. n'ont aucun effet.</td></tr>
+            <tr><td>relative</td><td>Déplacé par rapport à sa position normale. L'espace original est conservé.</td></tr>
+            <tr><td>absolute</td><td>Retiré du flux. Positionné par rapport au parent le plus proche non-static.</td></tr>
+            <tr><td>fixed</td><td>Retiré du flux. Positionné par rapport à la fenêtre du navigateur. Ne bouge pas au scroll.</td></tr>
+            <tr><td>sticky</td><td>Se comporte comme relative jusqu'à un seuil de scroll, puis devient fixed.</td></tr>
+          </tbody>
+        </table>
+        <div class="prop-example" style="margin-top:12px">
+          <span class="key">position</span>: <span class="val">absolute</span>;<br>
+          <span class="key">top</span>: <span class="val">0</span>; <span class="key">left</span>: <span class="val">0</span>;        <span class="comment">/* coin supérieur gauche */</span><br>
+          <span class="key">top</span>: <span class="val">50%</span>; <span class="key">left</span>: <span class="val">50%</span>;       <span class="comment">/* centrage (avec transform) */</span><br>
+          <span class="key">transform</span>: <span class="val">translate(-50%, -50%)</span>; <span class="comment">/* centrage parfait */</span>
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-name">z-index <span class="prop-badge badge-layout">empilement</span></div>
+        <div class="prop-desc">Contrôle l'ordre d'empilement (axe Z) des éléments positionnés. Un z-index plus élevé passe au-dessus. Ne fonctionne qu'avec position ≠ static.</div>
+        <div class="prop-example">
+          <span class="key">z-index</span>: <span class="val">1</span>;     <span class="comment">/* en avant */</span><br>
+          <span class="key">z-index</span>: <span class="val">-1</span>;    <span class="comment">/* en arrière */</span><br>
+          <span class="key">z-index</span>: <span class="val">9999</span>;  <span class="comment">/* très au-dessus (modal, popup) */</span><br>
+          <span class="key">z-index</span>: <span class="val">auto</span>;  <span class="comment">/* valeur par défaut */</span>
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-name">inset <span class="prop-badge badge-layout">raccourci</span></div>
+        <div class="prop-desc">Raccourci moderne pour top, right, bottom, left en une seule propriété.</div>
+        <div class="prop-example">
+          <span class="key">inset</span>: <span class="val">0</span>;          <span class="comment">/* top right bottom left = 0 */</span><br>
+          <span class="key">inset</span>: <span class="val">10px 20px</span>;   <span class="comment">/* haut/bas, gauche/droite */</span><br>
+          <span class="key">inset</span>: <span class="val">0 0 auto 0</span>; <span class="comment">/* bottom = auto */</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ===== 7. FLEXBOX ===== -->
+  <section class="section" id="flexbox">
+    <div class="section-header">
+      <div class="section-num">07</div>
+      <div class="section-title-wrap">
+        <div class="section-category">Mise en page</div>
+        <div class="section-title"><span>Flexbox</span></div>
+      </div>
+    </div>
+    <div class="prop-grid">
+
+      <div class="prop-card">
+        <div class="prop-name">flex-direction <span class="prop-badge badge-layout">conteneur</span></div>
+        <div class="prop-desc">Définit l'axe principal du conteneur flex (direction des éléments enfants).</div>
+        <div class="prop-example">
+          <span class="key">flex-direction</span>: <span class="val">row</span>;            <span class="comment">/* → gauche à droite (défaut) */</span><br>
+          <span class="key">flex-direction</span>: <span class="val">row-reverse</span>;    <span class="comment">/* ← droite à gauche */</span><br>
+          <span class="key">flex-direction</span>: <span class="val">column</span>;         <span class="comment">/* ↓ haut en bas */</span><br>
+          <span class="key">flex-direction</span>: <span class="val">column-reverse</span>; <span class="comment">/* ↑ bas en haut */</span>
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-name">flex-wrap <span class="prop-badge badge-layout">conteneur</span></div>
+        <div class="prop-desc">Contrôle si les éléments passent sur plusieurs lignes quand ils débordent.</div>
+        <div class="prop-example">
+          <span class="key">flex-wrap</span>: <span class="val">nowrap</span>;        <span class="comment">/* une seule ligne (défaut) */</span><br>
+          <span class="key">flex-wrap</span>: <span class="val">wrap</span>;          <span class="comment">/* retour à la ligne si nécessaire */</span><br>
+          <span class="key">flex-wrap</span>: <span class="val">wrap-reverse</span>;  <span class="comment">/* retour à la ligne inversé */</span>
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-name">justify-content <span class="prop-badge badge-layout">conteneur</span></div>
+        <div class="prop-desc">Aligne les éléments le long de l'axe principal (horizontal si row).</div>
+        <div class="prop-example">
+          <span class="key">justify-content</span>: <span class="val">flex-start</span>;    <span class="comment">/* début */</span><br>
+          <span class="key">justify-content</span>: <span class="val">flex-end</span>;      <span class="comment">/* fin */</span><br>
+          <span class="key">justify-content</span>: <span class="val">center</span>;        <span class="comment">/* centre */</span><br>
+          <span class="key">justify-content</span>: <span class="val">space-between</span>; <span class="comment">/* espaces entre */</span><br>
+          <span class="key">justify-content</span>: <span class="val">space-around</span>;  <span class="comment">/* espaces autour */</span><br>
+          <span class="key">justify-content</span>: <span class="val">space-evenly</span>;  <span class="comment">/* espaces égaux */</span>
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-name">align-items <span class="prop-badge badge-layout">conteneur</span></div>
+        <div class="prop-desc">Aligne les éléments le long de l'axe secondaire (vertical si row).</div>
+        <div class="prop-example">
+          <span class="key">align-items</span>: <span class="val">stretch</span>;     <span class="comment">/* s'étire (défaut) */</span><br>
+          <span class="key">align-items</span>: <span class="val">flex-start</span>; <span class="comment">/* haut */</span><br>
+          <span class="key">align-items</span>: <span class="val">flex-end</span>;   <span class="comment">/* bas */</span><br>
+          <span class="key">align-items</span>: <span class="val">center</span>;     <span class="comment">/* centre vertical */</span><br>
+          <span class="key">align-items</span>: <span class="val">baseline</span>;   <span class="comment">/* aligne les lignes de base */</span>
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-name">align-content <span class="prop-badge badge-layout">conteneur</span></div>
+        <div class="prop-desc">Aligne les lignes du conteneur flex (seulement si <code>flex-wrap: wrap</code> et plusieurs lignes).</div>
+        <div class="prop-example">
+          <span class="key">align-content</span>: <span class="val">flex-start</span>;<br>
+          <span class="key">align-content</span>: <span class="val">flex-end</span>;<br>
+          <span class="key">align-content</span>: <span class="val">center</span>;<br>
+          <span class="key">align-content</span>: <span class="val">space-between</span>;<br>
+          <span class="key">align-content</span>: <span class="val">space-around</span>;<br>
+          <span class="key">align-content</span>: <span class="val">stretch</span>;
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-name">gap / row-gap / column-gap <span class="prop-badge badge-layout">conteneur</span></div>
+        <div class="prop-desc">Espace entre les éléments flex ou grid. Remplace l'utilisation de margins entre éléments.</div>
+        <div class="prop-example">
+          <span class="key">gap</span>: <span class="val">16px</span>;              <span class="comment">/* même espace sur les 2 axes */</span><br>
+          <span class="key">gap</span>: <span class="val">16px 32px</span>;         <span class="comment">/* row-gap column-gap */</span><br>
+          <span class="key">row-gap</span>: <span class="val">24px</span>;<br>
+          <span class="key">column-gap</span>: <span class="val">12px</span>;
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-name">flex / flex-grow / flex-shrink / flex-basis <span class="prop-badge badge-layout">enfant</span></div>
+        <div class="prop-desc">Contrôle comment un élément flex grandit, rétrécit et sa taille de base.</div>
+        <div class="prop-example">
+          <span class="key">flex</span>: <span class="val">1</span>;              <span class="comment">/* prend tout l'espace dispo */</span><br>
+          <span class="key">flex</span>: <span class="val">0 0 200px</span>;       <span class="comment">/* grow shrink basis */</span><br>
+          <span class="key">flex-grow</span>: <span class="val">1</span>;         <span class="comment">/* peut grandir */</span><br>
+          <span class="key">flex-shrink</span>: <span class="val">0</span>;       <span class="comment">/* ne peut pas rétrécir */</span><br>
+          <span class="key">flex-basis</span>: <span class="val">300px</span>;     <span class="comment">/* taille initiale */</span><br>
+          <span class="key">flex</span>: <span class="val">none</span>;            <span class="comment">/* 0 0 auto (taille fixe) */</span>
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-name">order / align-self <span class="prop-badge badge-layout">enfant</span></div>
+        <div class="prop-desc"><code>order</code> change l'ordre d'affichage sans toucher au HTML. <code>align-self</code> surcharge align-items pour un seul enfant.</div>
+        <div class="prop-example">
+          <span class="key">order</span>: <span class="val">-1</span>;          <span class="comment">/* passe en premier */</span><br>
+          <span class="key">order</span>: <span class="val">2</span>;           <span class="comment">/* passe après ceux avec order:1 */</span><br>
+          <span class="key">align-self</span>: <span class="val">flex-start</span>;<br>
+          <span class="key">align-self</span>: <span class="val">center</span>;<br>
+          <span class="key">align-self</span>: <span class="val">flex-end</span>;
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ===== 8. GRID ===== -->
+  <section class="section" id="grid">
+    <div class="section-header">
+      <div class="section-num">08</div>
+      <div class="section-title-wrap">
+        <div class="section-category">Mise en page</div>
+        <div class="section-title">CSS <span>Grid</span></div>
+      </div>
+    </div>
+    <div class="prop-grid">
+
+      <div class="prop-card">
+        <div class="prop-name">grid-template-columns / rows <span class="prop-badge badge-layout">conteneur</span></div>
+        <div class="prop-desc">Définit le nombre et la taille des colonnes et lignes de la grille. L'unité <code>fr</code> représente une fraction de l'espace disponible.</div>
+        <div class="prop-example">
+          <span class="key">grid-template-columns</span>: <span class="val">200px 1fr 1fr</span>;<br>
+          <span class="key">grid-template-columns</span>: <span class="val">repeat(3, 1fr)</span>;   <span class="comment">/* 3 colonnes égales */</span><br>
+          <span class="key">grid-template-columns</span>: <span class="val">repeat(auto-fill, minmax(200px, 1fr))</span>; <span class="comment">/* responsive */</span><br>
+          <span class="key">grid-template-rows</span>: <span class="val">auto 1fr auto</span>;<br>
+          <span class="key">grid-template-rows</span>: <span class="val">100px repeat(3, 50px)</span>;
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-name">grid-template-areas <span class="prop-badge badge-layout">conteneur</span></div>
+        <div class="prop-desc">Définit la grille en nommant des zones. Très lisible pour les layouts complexes.</div>
+        <div class="prop-example">
+          <span class="key">grid-template-areas</span>:<br>
+          &nbsp;&nbsp;<span class="val">"header header"</span><br>
+          &nbsp;&nbsp;<span class="val">"sidebar main"</span><br>
+          &nbsp;&nbsp;<span class="val">"footer footer"</span>;<br><br>
+          <span class="comment">/* Puis sur les enfants */</span><br>
+          .header { <span class="key">grid-area</span>: <span class="val">header</span>; }<br>
+          .sidebar { <span class="key">grid-area</span>: <span class="val">sidebar</span>; }
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-name">grid-column / grid-row <span class="prop-badge badge-layout">enfant</span></div>
+        <div class="prop-desc">Positionne un enfant sur des lignes de grille spécifiques. Permet de faire s'étendre un élément sur plusieurs colonnes/lignes.</div>
+        <div class="prop-example">
+          <span class="key">grid-column</span>: <span class="val">1 / 3</span>;       <span class="comment">/* de la ligne 1 à 3 */</span><br>
+          <span class="key">grid-column</span>: <span class="val">1 / -1</span>;      <span class="comment">/* toute la largeur */</span><br>
+          <span class="key">grid-column</span>: <span class="val">span 2</span>;       <span class="comment">/* s'étend sur 2 colonnes */</span><br>
+          <span class="key">grid-row</span>: <span class="val">1 / 3</span>;<br>
+          <span class="key">grid-row</span>: <span class="val">span 2</span>;
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-name">justify-items / align-items (grid) <span class="prop-badge badge-layout">conteneur</span></div>
+        <div class="prop-desc">Aligne le contenu des cellules. <code>justify-items</code> sur l'axe horizontal, <code>align-items</code> sur l'axe vertical.</div>
+        <div class="prop-example">
+          <span class="key">justify-items</span>: <span class="val">start | end | center | stretch</span>;<br>
+          <span class="key">align-items</span>: <span class="val">start | end | center | stretch</span>;<br><br>
+          <span class="comment">/* Sur l'enfant (surcharge) */</span><br>
+          <span class="key">justify-self</span>: <span class="val">center</span>;<br>
+          <span class="key">align-self</span>: <span class="val">end</span>;
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ===== 9. FLOAT ===== -->
+  <section class="section" id="float">
+    <div class="section-header">
+      <div class="section-num">09</div>
+      <div class="section-title-wrap">
+        <div class="section-category">Mise en page</div>
+        <div class="section-title">Float <span>&amp; Clear</span></div>
+      </div>
+    </div>
+    <div class="prop-grid">
+
+      <div class="prop-card">
+        <div class="prop-name">float <span class="prop-badge badge-layout">flottant</span></div>
+        <div class="prop-desc">Place un élément sur le côté gauche ou droit, permettant au texte de l'entourer. Ancienne technique de layout, encore utilisée pour les images dans le texte.</div>
+        <div class="prop-example">
+          <span class="key">float</span>: <span class="val">left</span>;   <span class="comment">/* flotte à gauche */</span><br>
+          <span class="key">float</span>: <span class="val">right</span>;  <span class="comment">/* flotte à droite */</span><br>
+          <span class="key">float</span>: <span class="val">none</span>;   <span class="comment">/* défaut, pas de flottement */</span>
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-name">clear <span class="prop-badge badge-layout">flottant</span></div>
+        <div class="prop-desc">Empêche un élément de s'afficher à côté d'un flottant. Utilisé pour "nettoyer" après des éléments floattés.</div>
+        <div class="prop-example">
+          <span class="key">clear</span>: <span class="val">left</span>;   <span class="comment">/* ne dépasse pas les floats gauches */</span><br>
+          <span class="key">clear</span>: <span class="val">right</span>;  <span class="comment">/* ne dépasse pas les floats droits */</span><br>
+          <span class="key">clear</span>: <span class="val">both</span>;   <span class="comment">/* aucun float des deux côtés */</span><br>
+          <span class="key">clear</span>: <span class="val">none</span>;   <span class="comment">/* défaut */</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ===== 10. TYPOGRAPHIE ===== -->
+  <section class="section" id="font">
+    <div class="section-header">
+      <div class="section-num">10</div>
+      <div class="section-title-wrap">
+        <div class="section-category">Typographie</div>
+        <div class="section-title">Police <span>&amp; Fonte</span></div>
+      </div>
+    </div>
+    <div class="prop-grid">
+
+      <div class="prop-card">
+        <div class="prop-name">font-family <span class="prop-badge badge-typo">police</span></div>
+        <div class="prop-desc">Définit la police de caractères. Toujours prévoir des polices de repli (fallback) se terminant par une famille générique.</div>
+        <div class="prop-example">
+          <span class="key">font-family</span>: <span class="val">'Playfair Display', Georgia, serif</span>;<br>
+          <span class="key">font-family</span>: <span class="val">'DM Sans', Helvetica, sans-serif</span>;<br>
+          <span class="key">font-family</span>: <span class="val">'JetBrains Mono', Courier, monospace</span>;<br>
+          <span class="key">font-family</span>: <span class="val">cursive</span>;<br>
+          <span class="key">font-family</span>: <span class="val">fantasy</span>;
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-name">font-size <span class="prop-badge badge-typo">taille</span></div>
+        <div class="prop-desc">Taille du texte. <code>rem</code> est recommandé pour l'accessibilité (relatif à la racine). <code>em</code> est relatif au parent.</div>
+        <div class="prop-example">
+          <span class="key">font-size</span>: <span class="val">16px</span>;   <span class="comment">/* valeur absolue */</span><br>
+          <span class="key">font-size</span>: <span class="val">1rem</span>;   <span class="comment">/* relatif à la racine (16px) */</span><br>
+          <span class="key">font-size</span>: <span class="val">1.2em</span>;  <span class="comment">/* relatif au parent */</span><br>
+          <span class="key">font-size</span>: <span class="val">2vw</span>;    <span class="comment">/* 2% de la largeur du viewport */</span><br>
+          <span class="key">font-size</span>: <span class="val">clamp(14px, 2vw, 20px)</span>; <span class="comment">/* responsive */</span>
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-name">font-weight <span class="prop-badge badge-typo">graisse</span></div>
+        <div class="prop-desc">Définit l'épaisseur (graisse) de la police. Les polices variables acceptent n'importe quelle valeur entre 100 et 900.</div>
+        <div class="prop-example">
+          <span class="key">font-weight</span>: <span class="val">100</span>;          <span class="comment">/* Thin */</span><br>
+          <span class="key">font-weight</span>: <span class="val">300</span>;          <span class="comment">/* Light */</span><br>
+          <span class="key">font-weight</span>: <span class="val">400</span>;          <span class="comment">/* Regular (normal) */</span><br>
+          <span class="key">font-weight</span>: <span class="val">500</span>;          <span class="comment">/* Medium */</span><br>
+          <span class="key">font-weight</span>: <span class="val">700</span>;          <span class="comment">/* Bold */</span><br>
+          <span class="key">font-weight</span>: <span class="val">900</span>;          <span class="comment">/* Black */</span>
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-name">font-style / font-variant <span class="prop-badge badge-typo">style</span></div>
+        <div class="prop-desc"><code>font-style</code> gère l'italique. <code>font-variant</code> permet les petites capitales et autres variantes typographiques.</div>
+        <div class="prop-example">
+          <span class="key">font-style</span>: <span class="val">normal | italic | oblique</span>;<br>
+          <span class="key">font-variant</span>: <span class="val">normal | small-caps</span>;<br>
+          <span class="key">font-variant-numeric</span>: <span class="val">tabular-nums</span>; <span class="comment">/* chiffres alignés */</span><br>
+          <span class="key">font-variant-numeric</span>: <span class="val">oldstyle-nums</span>; <span class="comment">/* chiffres elzéviriens */</span>
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-name">font (raccourci) <span class="prop-badge badge-typo">raccourci</span></div>
+        <div class="prop-desc">Raccourci pour définir plusieurs propriétés de police en une seule ligne.</div>
+        <div class="prop-example">
+          <span class="comment">/* style variant weight size/line-height family */</span><br>
+          <span class="key">font</span>: <span class="val">italic small-caps 700 18px/1.5 serif</span>;<br>
+          <span class="key">font</span>: <span class="val">300 1rem/1.7 'DM Sans', sans-serif</span>;
+        </div>
+      </div>
+
+      <div class="prop-card" id="text">
+        <div class="prop-name">line-height / letter-spacing / word-spacing <span class="prop-badge badge-typo">espacement</span></div>
+        <div class="prop-desc">Contrôle l'espacement vertical entre les lignes, horizontal entre les lettres et entre les mots.</div>
+        <div class="prop-example">
+          <span class="key">line-height</span>: <span class="val">1.5</span>;      <span class="comment">/* sans unité recommandé */</span><br>
+          <span class="key">line-height</span>: <span class="val">24px</span>;     <span class="comment">/* valeur absolue */</span><br>
+          <span class="key">letter-spacing</span>: <span class="val">0.1em</span>; <span class="comment">/* espace entre lettres */</span><br>
+          <span class="key">letter-spacing</span>: <span class="val">-0.02em</span>; <span class="comment">/* resserrement */</span><br>
+          <span class="key">word-spacing</span>: <span class="val">4px</span>;    <span class="comment">/* espace entre mots */</span>
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-name">text-align / text-align-last <span class="prop-badge badge-typo">alignement</span></div>
+        <div class="prop-desc">Aligne horizontalement le texte dans son conteneur.</div>
+        <div class="prop-example">
+          <span class="key">text-align</span>: <span class="val">left</span>;    <span class="comment">/* gauche (défaut LTR) */</span><br>
+          <span class="key">text-align</span>: <span class="val">right</span>;   <span class="comment">/* droite */</span><br>
+          <span class="key">text-align</span>: <span class="val">center</span>;  <span class="comment">/* centré */</span><br>
+          <span class="key">text-align</span>: <span class="val">justify</span>; <span class="comment">/* justifié */</span><br>
+          <span class="key">text-align-last</span>: <span class="val">center</span>; <span class="comment">/* alignement dernière ligne */</span>
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-name">text-decoration <span class="prop-badge badge-typo">décoration</span></div>
+        <div class="prop-desc">Ajoute des lignes décoratives au texte (souligné, barré, etc.).</div>
+        <div class="prop-example">
+          <span class="key">text-decoration</span>: <span class="val">none</span>;          <span class="comment">/* aucune (utile pour les liens) */</span><br>
+          <span class="key">text-decoration</span>: <span class="val">underline</span>;      <span class="comment">/* souligné */</span><br>
+          <span class="key">text-decoration</span>: <span class="val">line-through</span>;   <span class="comment">/* barré */</span><br>
+          <span class="key">text-decoration</span>: <span class="val">overline</span>;       <span class="comment">/* au-dessus */</span><br>
+          <span class="key">text-decoration</span>: <span class="val">underline dashed gold 2px</span>; <span class="comment">/* détaillé */</span>
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-name">text-transform <span class="prop-badge badge-typo">casse</span></div>
+        <div class="prop-desc">Modifie la casse du texte sans changer le HTML.</div>
+        <div class="prop-example">
+          <span class="key">text-transform</span>: <span class="val">none</span>;       <span class="comment">/* défaut */</span><br>
+          <span class="key">text-transform</span>: <span class="val">uppercase</span>;  <span class="comment">/* MAJUSCULES */</span><br>
+          <span class="key">text-transform</span>: <span class="val">lowercase</span>;  <span class="comment">/* minuscules */</span><br>
+          <span class="key">text-transform</span>: <span class="val">capitalize</span>; <span class="comment">/* Première Lettre Majuscule */</span>
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-name">text-overflow / white-space / word-break <span class="prop-badge badge-typo">débordement</span></div>
+        <div class="prop-desc">Gère le comportement du texte quand il dépasse son conteneur.</div>
+        <div class="prop-example">
+          <span class="key">text-overflow</span>: <span class="val">ellipsis</span>;   <span class="comment">/* "..." à la fin (avec overflow:hidden) */</span><br>
+          <span class="key">white-space</span>: <span class="val">nowrap</span>;      <span class="comment">/* empêche le retour à la ligne */</span><br>
+          <span class="key">white-space</span>: <span class="val">pre</span>;         <span class="comment">/* respecte les espaces/retours */</span><br>
+          <span class="key">white-space</span>: <span class="val">pre-wrap</span>;    <span class="comment">/* respecte + retour à la ligne */</span><br>
+          <span class="key">word-break</span>: <span class="val">break-all</span>;   <span class="comment">/* coupe n'importe où */</span><br>
+          <span class="key">word-break</span>: <span class="val">keep-all</span>;    <span class="comment">/* ne coupe pas */</span><br>
+          <span class="key">overflow-wrap</span>: <span class="val">break-word</span>; <span class="comment">/* coupe les longs mots */</span>
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-name">text-indent / text-shadow / writing-mode <span class="prop-badge badge-typo">avancé</span></div>
+        <div class="prop-desc">Propriétés avancées de typographie pour indenter, ajouter des ombres au texte ou changer la direction d'écriture.</div>
+        <div class="prop-example">
+          <span class="key">text-indent</span>: <span class="val">2em</span>;  <span class="comment">/* indentation première ligne */</span><br>
+          <span class="key">text-shadow</span>: <span class="val">2px 2px 8px rgba(0,0,0,0.5)</span>;<br>
+          <span class="key">text-shadow</span>: <span class="val">0 0 20px gold</span>; <span class="comment">/* effet néon */</span><br>
+          <span class="key">writing-mode</span>: <span class="val">horizontal-tb</span>; <span class="comment">/* horizontal (défaut) */</span><br>
+          <span class="key">writing-mode</span>: <span class="val">vertical-rl</span>;   <span class="comment">/* vertical droite à gauche */</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ===== 11. COULEURS ===== -->
+  <section class="section" id="couleurs">
+    <div class="section-header">
+      <div class="section-num">11</div>
+      <div class="section-title-wrap">
+        <div class="section-category">Couleurs & Visuels</div>
+        <div class="section-title">Couleurs <span>&amp; Formats</span></div>
+      </div>
+    </div>
+    <div class="prop-grid">
+
+      <div class="prop-card">
+        <div class="prop-name">color <span class="prop-badge badge-color">couleur</span></div>
+        <div class="prop-desc">Définit la couleur du texte et des décorations (souligné, etc.). Propriété héritée.</div>
+        <div class="prop-example">
+          <span class="key">color</span>: <span class="val">red</span>;                    <span class="comment">/* nom */</span><br>
+          <span class="key">color</span>: <span class="val">#c9a84c</span>;              <span class="comment">/* hexadécimal */</span><br>
+          <span class="key">color</span>: <span class="val">#c9a84c80</span>;            <span class="comment">/* hexa + alpha (50%) */</span><br>
+          <span class="key">color</span>: <span class="val">rgb(201, 168, 76)</span>;    <span class="comment">/* RGB */</span><br>
+          <span class="key">color</span>: <span class="val">rgba(201, 168, 76, 0.5)</span>; <span class="comment">/* RGBA */</span><br>
+          <span class="key">color</span>: <span class="val">hsl(42, 54%, 54%)</span>;   <span class="comment">/* Teinte Saturation Luminosité */</span><br>
+          <span class="key">color</span>: <span class="val">oklch(68% 0.12 85)</span>;  <span class="comment">/* format moderne */</span><br>
+          <span class="key">color</span>: <span class="val">currentColor</span>;        <span class="comment">/* hérite de la couleur parente */</span><br>
+          <span class="key">color</span>: <span class="val">transparent</span>;         <span class="comment">/* totalement transparent */</span>
+        </div>
+      </div>
+
+      <div class="prop-card" id="background">
+        <div class="prop-name">background-color <span class="prop-badge badge-color">fond</span></div>
+        <div class="prop-desc">Couleur de fond d'un élément. S'étend sous le padding mais pas sous le margin.</div>
+        <div class="prop-example">
+          <span class="key">background-color</span>: <span class="val">#111</span>;<br>
+          <span class="key">background-color</span>: <span class="val">rgba(0,0,0,0.5)</span>;<br>
+          <span class="key">background-color</span>: <span class="val">transparent</span>;<br>
+          <span class="key">background-color</span>: <span class="val">hsl(220, 20%, 10%)</span>;
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-name">background-image / gradient <span class="prop-badge badge-color">fond</span></div>
+        <div class="prop-desc">Image ou dégradé en arrière-plan. Les dégradés CSS sont des images générées.</div>
+        <div class="prop-example">
+          <span class="key">background-image</span>: <span class="val">url('image.jpg')</span>;<br>
+          <span class="key">background-image</span>: <span class="val">linear-gradient(to right, #000, #333)</span>;<br>
+          <span class="key">background-image</span>: <span class="val">linear-gradient(135deg, #c9a84c, #8a6f2e)</span>;<br>
+          <span class="key">background-image</span>: <span class="val">radial-gradient(circle, #fff, #000)</span>;<br>
+          <span class="key">background-image</span>: <span class="val">conic-gradient(red, yellow, green)</span>;<br>
+          <span class="comment">/* Plusieurs images superposées */</span><br>
+          <span class="key">background-image</span>: <span class="val">url('a.png'), linear-gradient(...)</span>;
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-name">background-size / position / repeat <span class="prop-badge badge-color">fond</span></div>
+        <div class="prop-desc">Contrôle la taille, la position et la répétition d'une image de fond.</div>
+        <div class="prop-example">
+          <span class="key">background-size</span>: <span class="val">cover</span>;      <span class="comment">/* couvre tout (peut rogner) */</span><br>
+          <span class="key">background-size</span>: <span class="val">contain</span>;    <span class="comment">/* tout visible (peut laisser vide) */</span><br>
+          <span class="key">background-size</span>: <span class="val">100% 50%</span>;   <span class="comment">/* largeur hauteur */</span><br>
+          <span class="key">background-position</span>: <span class="val">center</span>;<br>
+          <span class="key">background-position</span>: <span class="val">top right</span>;<br>
+          <span class="key">background-position</span>: <span class="val">50% 20%</span>;<br>
+          <span class="key">background-repeat</span>: <span class="val">no-repeat | repeat | repeat-x | repeat-y</span>;
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-name">background-attachment / origin / clip <span class="prop-badge badge-color">fond</span></div>
+        <div class="prop-desc">Propriétés avancées d'arrière-plan : fixation au scroll, origine et zone de rendu.</div>
+        <div class="prop-example">
+          <span class="key">background-attachment</span>: <span class="val">scroll</span>;  <span class="comment">/* défile avec la page (défaut) */</span><br>
+          <span class="key">background-attachment</span>: <span class="val">fixed</span>;   <span class="comment">/* fixé par rapport au viewport */</span><br>
+          <span class="key">background-attachment</span>: <span class="val">local</span>;   <span class="comment">/* défile avec l'élément */</span><br>
+          <span class="key">background-origin</span>: <span class="val">border-box | padding-box | content-box</span>;<br>
+          <span class="key">background-clip</span>: <span class="val">border-box</span>;  <span class="comment">/* s'étend sous la bordure */</span><br>
+          <span class="key">background-clip</span>: <span class="val">text</span>;        <span class="comment">/* fond visible à travers le texte */</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ===== 12. BORDERS ===== -->
+  <section class="section" id="border">
+    <div class="section-header">
+      <div class="section-num">12</div>
+      <div class="section-title-wrap">
+        <div class="section-category">Couleurs & Visuels</div>
+        <div class="section-title">Bordures <span>&amp; Radius</span></div>
+      </div>
+    </div>
+    <div class="prop-grid">
+
+      <div class="prop-card">
+        <div class="prop-name">border <span class="prop-badge badge-color">bordure</span></div>
+        <div class="prop-desc">Raccourci pour définir largeur, style et couleur de la bordure. Le style est obligatoire pour que la bordure s'affiche.</div>
+        <div class="prop-example">
+          <span class="key">border</span>: <span class="val">1px solid #333</span>;<br>
+          <span class="key">border</span>: <span class="val">2px dashed gold</span>;<br>
+          <span class="key">border-top</span>: <span class="val">3px solid white</span>;<br>
+          <span class="key">border-width</span>: <span class="val">1px 2px 1px 2px</span>;<br>
+          <span class="key">border-style</span>: <span class="val">solid | dashed | dotted | double | groove | ridge | inset | outset | none</span>;<br>
+          <span class="key">border-color</span>: <span class="val">#c9a84c</span>;
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-name">border-radius <span class="prop-badge badge-color">arrondi</span></div>
+        <div class="prop-desc">Arrondit les coins d'un élément. Permet de créer des cercles, pilules et formes organiques.</div>
+        <div class="prop-example">
+          <span class="key">border-radius</span>: <span class="val">8px</span>;         <span class="comment">/* tous les coins */</span><br>
+          <span class="key">border-radius</span>: <span class="val">50%</span>;         <span class="comment">/* cercle/ellipse parfait */</span><br>
+          <span class="key">border-radius</span>: <span class="val">50px</span>;        <span class="comment">/* pilule */</span><br>
+          <span class="key">border-radius</span>: <span class="val">8px 0 8px 0</span>;  <span class="comment">/* haut-gauche, haut-droite, bas-droite, bas-gauche */</span><br>
+          <span class="key">border-top-left-radius</span>: <span class="val">20px 40px</span>; <span class="comment">/* elliptique */</span>
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-name">outline <span class="prop-badge badge-color">contour</span></div>
+        <div class="prop-desc">Contour tracé à l'extérieur de la bordure, ne prend pas d'espace dans le flux. Utilisé pour l'accessibilité (focus).</div>
+        <div class="prop-example">
+          <span class="key">outline</span>: <span class="val">2px solid gold</span>;<br>
+          <span class="key">outline-offset</span>: <span class="val">4px</span>;   <span class="comment">/* espace entre border et outline */</span><br>
+          <span class="key">outline</span>: <span class="val">none</span>;            <span class="comment">/* supprimer (attention accessibilité) */</span>
+        </div>
+      </div>
+
+      <div class="prop-card" id="ombre">
+        <div class="prop-name">box-shadow <span class="prop-badge badge-color">ombre</span></div>
+        <div class="prop-desc">Ajoute une ou plusieurs ombres à l'élément. Peut être en dehors ou à l'intérieur (inset).</div>
+        <div class="prop-example">
+          <span class="comment">/* x y blur spread couleur */</span><br>
+          <span class="key">box-shadow</span>: <span class="val">0 4px 16px rgba(0,0,0,0.5)</span>;<br>
+          <span class="key">box-shadow</span>: <span class="val">0 0 30px rgba(201,168,76,0.4)</span>; <span class="comment">/* lueur */</span><br>
+          <span class="key">box-shadow</span>: <span class="val">inset 0 2px 4px rgba(0,0,0,0.6)</span>; <span class="comment">/* intérieur */</span><br>
+          <span class="comment">/* Plusieurs ombres */</span><br>
+          <span class="key">box-shadow</span>: <span class="val">0 2px 4px #000, 0 0 20px gold</span>;
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ===== 13. FILTRES ===== -->
+  <section class="section" id="filtres">
+    <div class="section-header">
+      <div class="section-num">13</div>
+      <div class="section-title-wrap">
+        <div class="section-category">Effets Visuels</div>
+        <div class="section-title">Filtres <span>&amp; Effets</span></div>
+      </div>
+    </div>
+    <div class="prop-grid">
+
+      <div class="prop-card">
+        <div class="prop-name">filter <span class="prop-badge badge-color">filtre</span></div>
+        <div class="prop-desc">Applique des effets graphiques (flou, luminosité, contraste…) à un élément et son contenu.</div>
+        <div class="prop-example">
+          <span class="key">filter</span>: <span class="val">blur(4px)</span>;<br>
+          <span class="key">filter</span>: <span class="val">brightness(1.5)</span>;   <span class="comment">/* 0=noir, 1=normal, 2=2x plus lumineux */</span><br>
+          <span class="key">filter</span>: <span class="val">contrast(2)</span>;<br>
+          <span class="key">filter</span>: <span class="val">grayscale(100%)</span>; <span class="comment">/* noir & blanc */</span><br>
+          <span class="key">filter</span>: <span class="val">sepia(80%)</span>;<br>
+          <span class="key">filter</span>: <span class="val">hue-rotate(90deg)</span>;<br>
+          <span class="key">filter</span>: <span class="val">invert(100%)</span>;<br>
+          <span class="key">filter</span>: <span class="val">saturate(2)</span>;<br>
+          <span class="key">filter</span>: <span class="val">drop-shadow(0 4px 8px black)</span>;<br>
+          <span class="key">filter</span>: <span class="val">blur(2px) brightness(0.8) contrast(1.2)</span>; <span class="comment">/* combinaison */</span>
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-name">backdrop-filter <span class="prop-badge badge-color">filtre</span></div>
+        <div class="prop-desc">Comme <code>filter</code> mais appliqué à ce qui se trouve derrière l'élément. Idéal pour les effets verre dépoli.</div>
+        <div class="prop-example">
+          <span class="key">backdrop-filter</span>: <span class="val">blur(10px)</span>;<br>
+          <span class="key">backdrop-filter</span>: <span class="val">blur(16px) brightness(0.9) saturate(1.5)</span>;<br>
+          <span class="comment">/* Effet glassmorphism */</span><br>
+          <span class="key">background</span>: <span class="val">rgba(255,255,255,0.05)</span>;<br>
+          <span class="key">backdrop-filter</span>: <span class="val">blur(20px)</span>;<br>
+          <span class="key">border</span>: <span class="val">1px solid rgba(255,255,255,0.1)</span>;
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-name">mix-blend-mode / isolation <span class="prop-badge badge-color">fusion</span></div>
+        <div class="prop-desc">Définit comment un élément se fusionne avec les éléments en dessous. Comme les modes de fusion de Photoshop.</div>
+        <div class="prop-example">
+          <span class="key">mix-blend-mode</span>: <span class="val">normal | multiply | screen | overlay</span>;<br>
+          <span class="key">mix-blend-mode</span>: <span class="val">darken | lighten | color-dodge | color-burn</span>;<br>
+          <span class="key">mix-blend-mode</span>: <span class="val">difference | exclusion | hue | saturation</span>;<br>
+          <span class="key">mix-blend-mode</span>: <span class="val">color | luminosity</span>;<br>
+          <span class="key">isolation</span>: <span class="val">isolate</span>; <span class="comment">/* crée un contexte de fusion */</span>
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-name">clip-path <span class="prop-badge badge-color">découpe</span></div>
+        <div class="prop-desc">Découpe un élément selon une forme géométrique ou un chemin SVG. Tout ce qui est hors de la forme est invisible.</div>
+        <div class="prop-example">
+          <span class="key">clip-path</span>: <span class="val">circle(50%)</span>;        <span class="comment">/* cercle */</span><br>
+          <span class="key">clip-path</span>: <span class="val">ellipse(40% 60%)</span>;<br>
+          <span class="key">clip-path</span>: <span class="val">polygon(50% 0%, 100% 100%, 0% 100%)</span>; <span class="comment">/* triangle */</span><br>
+          <span class="key">clip-path</span>: <span class="val">inset(10px round 8px)</span>; <span class="comment">/* rectangle avec arrondi */</span><br>
+          <span class="key">clip-path</span>: <span class="val">path('M 0 0 L 100 0 ...')</span>; <span class="comment">/* chemin SVG */</span>
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-name">mask / mask-image <span class="prop-badge badge-color">masque</span></div>
+        <div class="prop-desc">Cache des parties d'un élément en utilisant une image ou un dégradé comme masque. Les zones noires masquent, les zones blanches révèlent.</div>
+        <div class="prop-example">
+          <span class="key">mask-image</span>: <span class="val">linear-gradient(to bottom, black, transparent)</span>;<br>
+          <span class="key">mask-image</span>: <span class="val">url('masque.svg')</span>;<br>
+          <span class="key">mask-size</span>: <span class="val">cover</span>;<br>
+          <span class="key">mask-repeat</span>: <span class="val">no-repeat</span>;
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ===== 14. TRANSITIONS ===== -->
+  <section class="section" id="transitions">
+    <div class="section-header">
+      <div class="section-num">14</div>
+      <div class="section-title-wrap">
+        <div class="section-category">Animations</div>
+        <div class="section-title"><span>Transitions</span></div>
+      </div>
+    </div>
+    <div class="prop-grid">
+
+      <div class="prop-card full">
+        <div class="prop-name">transition <span class="prop-badge badge-anim">animation</span></div>
+        <div class="prop-desc">Anime le changement de valeur d'une propriété CSS. Défini sur l'état initial, déclenché par un changement (ex: :hover).</div>
+        <div class="prop-example">
+          <span class="comment">/* propriété durée timing délai */</span><br>
+          <span class="key">transition</span>: <span class="val">all 0.3s ease</span>;<br>
+          <span class="key">transition</span>: <span class="val">color 0.2s ease, transform 0.3s ease-out</span>;<br>
+          <span class="key">transition-property</span>: <span class="val">background-color, transform</span>;<br>
+          <span class="key">transition-duration</span>: <span class="val">0.3s</span>;<br>
+          <span class="key">transition-timing-function</span>: <span class="val">ease</span>;        <span class="comment">/* accélère puis ralentit */</span><br>
+          <span class="key">transition-timing-function</span>: <span class="val">ease-in</span>;     <span class="comment">/* commence lentement */</span><br>
+          <span class="key">transition-timing-function</span>: <span class="val">ease-out</span>;    <span class="comment">/* finit lentement */</span><br>
+          <span class="key">transition-timing-function</span>: <span class="val">ease-in-out</span>; <span class="comment">/* lent au début et à la fin */</span><br>
+          <span class="key">transition-timing-function</span>: <span class="val">linear</span>;      <span class="comment">/* vitesse constante */</span><br>
+          <span class="key">transition-timing-function</span>: <span class="val">cubic-bezier(0.4, 0, 0.2, 1)</span>; <span class="comment">/* personnalisé */</span><br>
+          <span class="key">transition-timing-function</span>: <span class="val">steps(5)</span>;     <span class="comment">/* par paliers */</span><br>
+          <span class="key">transition-delay</span>: <span class="val">0.1s</span>; <span class="comment">/* délai avant démarrage */</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ===== 15. ANIMATIONS ===== -->
+  <section class="section" id="animations">
+    <div class="section-header">
+      <div class="section-num">15</div>
+      <div class="section-title-wrap">
+        <div class="section-category">Animations</div>
+        <div class="section-title">Animations <span>@keyframes</span></div>
+      </div>
+    </div>
+    <div class="prop-grid">
+
+      <div class="prop-card full">
+        <div class="prop-name">@keyframes + animation <span class="prop-badge badge-anim">animation</span></div>
+        <div class="prop-desc">Permet de créer des animations CSS complexes avec des étapes définies. Plus puissant que les transitions car ne nécessite pas d'interaction.</div>
+        <div class="prop-example">
+          <span class="comment">/* 1. Définir l'animation */</span><br>
+          @keyframes <span class="val">monAnimation</span> {<br>
+          &nbsp;&nbsp;<span class="val">0%</span>   { <span class="key">opacity</span>: <span class="val">0</span>; <span class="key">transform</span>: <span class="val">translateY(-20px)</span>; }<br>
+          &nbsp;&nbsp;<span class="val">100%</span> { <span class="key">opacity</span>: <span class="val">1</span>; <span class="key">transform</span>: <span class="val">translateY(0)</span>; }<br>
+          }<br><br>
+          <span class="comment">/* Ou avec from/to */</span><br>
+          @keyframes <span class="val">pulse</span> {<br>
+          &nbsp;&nbsp;from { <span class="key">transform</span>: <span class="val">scale(1)</span>; }<br>
+          &nbsp;&nbsp;to   { <span class="key">transform</span>: <span class="val">scale(1.1)</span>; }<br>
+          }<br><br>
+          <span class="comment">/* 2. Appliquer l'animation */</span><br>
+          <span class="key">animation-name</span>: <span class="val">monAnimation</span>;<br>
+          <span class="key">animation-duration</span>: <span class="val">0.6s</span>;<br>
+          <span class="key">animation-timing-function</span>: <span class="val">ease-out</span>;<br>
+          <span class="key">animation-delay</span>: <span class="val">0.2s</span>;<br>
+          <span class="key">animation-iteration-count</span>: <span class="val">1 | infinite | 3</span>;<br>
+          <span class="key">animation-direction</span>: <span class="val">normal | reverse | alternate | alternate-reverse</span>;<br>
+          <span class="key">animation-fill-mode</span>: <span class="val">none | forwards | backwards | both</span>;<br>
+          <span class="key">animation-play-state</span>: <span class="val">running | paused</span>;<br><br>
+          <span class="comment">/* Raccourci */</span><br>
+          <span class="key">animation</span>: <span class="val">monAnimation 0.6s ease-out 0.2s both</span>;
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ===== 16. TRANSFORMATIONS ===== -->
+  <section class="section" id="transform">
+    <div class="section-header">
+      <div class="section-num">16</div>
+      <div class="section-title-wrap">
+        <div class="section-category">Animations</div>
+        <div class="section-title"><span>Transformations</span></div>
+      </div>
+    </div>
+    <div class="prop-grid">
+
+      <div class="prop-card">
+        <div class="prop-name">transform — translate <span class="prop-badge badge-anim">déplacement</span></div>
+        <div class="prop-desc">Déplace un élément sans affecter le flux. Ne provoque pas de reflow (performant pour les animations).</div>
+        <div class="prop-example">
+          <span class="key">transform</span>: <span class="val">translateX(50px)</span>;           <span class="comment">/* droite */</span><br>
+          <span class="key">transform</span>: <span class="val">translateY(-20px)</span>;          <span class="comment">/* haut */</span><br>
+          <span class="key">transform</span>: <span class="val">translate(50px, -20px)</span>;      <span class="comment">/* X et Y */</span><br>
+          <span class="key">transform</span>: <span class="val">translate(-50%, -50%)</span>;     <span class="comment">/* centrage classique */</span><br>
+          <span class="key">transform</span>: <span class="val">translateZ(100px)</span>;          <span class="comment">/* 3D */</span><br>
+          <span class="key">transform</span>: <span class="val">translate3d(10px, 20px, 5px)</span>; <span class="comment">/* X Y Z */</span>
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-name">transform — scale / rotate / skew <span class="prop-badge badge-anim">transformation</span></div>
+        <div class="prop-desc">Redimensionne, fait pivoter ou déforme un élément autour de son origine.</div>
+        <div class="prop-example">
+          <span class="key">transform</span>: <span class="val">scale(1.5)</span>;          <span class="comment">/* agrandit de 50% */</span><br>
+          <span class="key">transform</span>: <span class="val">scale(0.5)</span>;          <span class="comment">/* réduit de 50% */</span><br>
+          <span class="key">transform</span>: <span class="val">scaleX(2)</span>;           <span class="comment">/* étire horizontalement */</span><br>
+          <span class="key">transform</span>: <span class="val">rotate(45deg)</span>;       <span class="comment">/* tourne de 45° */</span><br>
+          <span class="key">transform</span>: <span class="val">rotate(-90deg)</span>;      <span class="comment">/* tourne de -90° */</span><br>
+          <span class="key">transform</span>: <span class="val">rotateX(30deg)</span>;      <span class="comment">/* rotation 3D sur X */</span><br>
+          <span class="key">transform</span>: <span class="val">skewX(20deg)</span>;        <span class="comment">/* inclinaison horizontale */</span><br>
+          <span class="key">transform</span>: <span class="val">skew(15deg, 5deg)</span>;   <span class="comment">/* X et Y */</span>
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-name">transform-origin / perspective <span class="prop-badge badge-anim">origine</span></div>
+        <div class="prop-desc"><code>transform-origin</code> définit le point pivot des transformations. <code>perspective</code> active l'effet de profondeur 3D.</div>
+        <div class="prop-example">
+          <span class="key">transform-origin</span>: <span class="val">center</span>;       <span class="comment">/* défaut */</span><br>
+          <span class="key">transform-origin</span>: <span class="val">top left</span>;    <span class="comment">/* coin supérieur gauche */</span><br>
+          <span class="key">transform-origin</span>: <span class="val">50% 100%</span>;   <span class="comment">/* bas et centre */</span><br>
+          <span class="key">perspective</span>: <span class="val">1000px</span>;          <span class="comment">/* distance oeil-écran */</span><br>
+          <span class="key">transform-style</span>: <span class="val">preserve-3d</span>;  <span class="comment">/* enfants en 3D */</span><br>
+          <span class="key">backface-visibility</span>: <span class="val">hidden</span>;   <span class="comment">/* cache le dos d'un élément 3D */</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ===== 17. PSEUDO-CLASSES ===== -->
+  <section class="section" id="pseudo">
+    <div class="section-header">
+      <div class="section-num">17</div>
+      <div class="section-title-wrap">
+        <div class="section-category">Sélecteurs avancés</div>
+        <div class="section-title"><span>Pseudo-classes</span></div>
+      </div>
+    </div>
+    <div class="prop-grid">
+
+      <div class="prop-card full">
+        <div class="prop-name">Pseudo-classes d'état et structurelles <span class="prop-badge badge-misc">:pseudo</span></div>
+        <div class="prop-desc">Les pseudo-classes sélectionnent des éléments selon leur état ou position dans le DOM. Elles sont préfixées par <code>:</code>.</div>
+        <table class="values-table">
+          <thead><tr><th>Pseudo-classe</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td>:hover</td><td>Quand la souris survole l'élément</td></tr>
+            <tr><td>:focus</td><td>Quand l'élément a le focus clavier/souris</td></tr>
+            <tr><td>:focus-visible</td><td>Focus uniquement visible (navigation clavier)</td></tr>
+            <tr><td>:active</td><td>Pendant le clic sur l'élément</td></tr>
+            <tr><td>:visited</td><td>Lien déjà visité</td></tr>
+            <tr><td>:link</td><td>Lien non encore visité</td></tr>
+            <tr><td>:checked</td><td>Checkbox ou radio coché</td></tr>
+            <tr><td>:disabled</td><td>Champ de formulaire désactivé</td></tr>
+            <tr><td>:enabled</td><td>Champ de formulaire activé</td></tr>
+            <tr><td>:required</td><td>Champ requis (required)</td></tr>
+            <tr><td>:valid / :invalid</td><td>Champ valide / invalide</td></tr>
+            <tr><td>:placeholder-shown</td><td>Input affichant son placeholder</td></tr>
+            <tr><td>:first-child</td><td>Premier enfant de son parent</td></tr>
+            <tr><td>:last-child</td><td>Dernier enfant de son parent</td></tr>
+            <tr><td>:nth-child(n)</td><td>n-ième enfant (2n = pairs, 2n+1 = impairs, odd, even)</td></tr>
+            <tr><td>:nth-last-child(n)</td><td>n-ième enfant en partant de la fin</td></tr>
+            <tr><td>:only-child</td><td>Seul enfant de son parent</td></tr>
+            <tr><td>:first-of-type</td><td>Premier du type dans le parent</td></tr>
+            <tr><td>:last-of-type</td><td>Dernier du type dans le parent</td></tr>
+            <tr><td>:nth-of-type(n)</td><td>n-ième du type dans le parent</td></tr>
+            <tr><td>:not(sélecteur)</td><td>Tout sauf le sélecteur donné</td></tr>
+            <tr><td>:is(sel1, sel2)</td><td>Correspond à l'un des sélecteurs</td></tr>
+            <tr><td>:where(sel1, sel2)</td><td>Comme :is() mais spécificité = 0</td></tr>
+            <tr><td>:has(sélecteur)</td><td>Contient le sélecteur enfant (parent selector!)</td></tr>
+            <tr><td>:empty</td><td>Élément sans contenu ni enfants</td></tr>
+            <tr><td>:root</td><td>Élément racine du document (&lt;html&gt;)</td></tr>
+            <tr><td>:target</td><td>Élément ciblé par l'ancre de l'URL (#id)</td></tr>
+            <tr><td>:fullscreen</td><td>Élément en mode plein écran</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ===== 18. PSEUDO-ÉLÉMENTS ===== -->
+  <section class="section" id="pseudo-el">
+    <div class="section-header">
+      <div class="section-num">18</div>
+      <div class="section-title-wrap">
+        <div class="section-category">Sélecteurs avancés</div>
+        <div class="section-title"><span>Pseudo-éléments</span></div>
+      </div>
+    </div>
+    <div class="prop-grid">
+
+      <div class="prop-card">
+        <div class="prop-name">::before / ::after <span class="prop-badge badge-misc">::pseudo</span></div>
+        <div class="prop-desc">Créent un élément virtuel avant/après le contenu. Nécessitent obligatoirement la propriété <code>content</code>. Très utilisés pour les décorations.</div>
+        <div class="prop-example">
+          .element::before {<br>
+          &nbsp;&nbsp;<span class="key">content</span>: <span class="val">''</span>;          <span class="comment">/* vide pour décoration */</span><br>
+          &nbsp;&nbsp;<span class="key">content</span>: <span class="val">'★'</span>;         <span class="comment">/* texte */</span><br>
+          &nbsp;&nbsp;<span class="key">content</span>: <span class="val">attr(data-x)</span>;  <span class="comment">/* valeur d'attribut */</span><br>
+          &nbsp;&nbsp;<span class="key">display</span>: <span class="val">block</span>;<br>
+          &nbsp;&nbsp;<span class="key">width</span>: <span class="val">100%</span>; <span class="key">height</span>: <span class="val">2px</span>;<br>
+          &nbsp;&nbsp;<span class="key">background</span>: <span class="val">gold</span>;<br>
+          }
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-name">Autres pseudo-éléments <span class="prop-badge badge-misc">::pseudo</span></div>
+        <div class="prop-desc">CSS propose d'autres pseudo-éléments pour styler des parties spécifiques d'un élément.</div>
+        <table class="values-table">
+          <thead><tr><th>Pseudo-élément</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td>::placeholder</td><td>Texte indicatif d'un input</td></tr>
+            <tr><td>::selection</td><td>Texte sélectionné par l'utilisateur</td></tr>
+            <tr><td>::first-line</td><td>Première ligne d'un paragraphe</td></tr>
+            <tr><td>::first-letter</td><td>Première lettre (lettrine)</td></tr>
+            <tr><td>::marker</td><td>Puce ou numéro d'un li</td></tr>
+            <tr><td>::backdrop</td><td>Fond derrière un dialog/fullscreen</td></tr>
+            <tr><td>::scrollbar</td><td>Barre de défilement (WebKit)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ===== 19. MEDIA QUERIES ===== -->
+  <section class="section" id="media">
+    <div class="section-header">
+      <div class="section-num">19</div>
+      <div class="section-title-wrap">
+        <div class="section-category">Responsive</div>
+        <div class="section-title">Media <span>Queries</span></div>
+      </div>
+    </div>
+    <div class="prop-grid">
+
+      <div class="prop-card full">
+        <div class="prop-name">@media <span class="prop-badge badge-misc">responsive</span></div>
+        <div class="prop-desc">Applique des styles conditionnellement selon les caractéristiques du périphérique d'affichage. Indispensable pour le design responsive.</div>
+        <div class="prop-example">
+          <span class="comment">/* Tailles d'écran courantes */</span><br>
+          @media (max-width: <span class="val">480px</span>)  { <span class="comment">/* Mobile */</span> }<br>
+          @media (max-width: <span class="val">768px</span>)  { <span class="comment">/* Tablette portrait */</span> }<br>
+          @media (max-width: <span class="val">1024px</span>) { <span class="comment">/* Tablette paysage */</span> }<br>
+          @media (max-width: <span class="val">1280px</span>) { <span class="comment">/* Petit desktop */</span> }<br>
+          @media (min-width: <span class="val">1440px</span>) { <span class="comment">/* Grand écran */</span> }<br><br>
+          <span class="comment">/* Mobile First (recommandé) */</span><br>
+          @media (min-width: <span class="val">768px</span>)  { <span class="comment">/* styles tablette+ */</span> }<br>
+          @media (min-width: <span class="val">1024px</span>) { <span class="comment">/* styles desktop+ */</span> }<br><br>
+          <span class="comment">/* Combinaisons logiques */</span><br>
+          @media (min-width: <span class="val">600px</span>) and (max-width: <span class="val">900px</span>) { }<br>
+          @media (orientation: <span class="val">landscape</span>) { }<br>
+          @media (prefers-color-scheme: <span class="val">dark</span>) { }   <span class="comment">/* mode sombre */</span><br>
+          @media (prefers-color-scheme: <span class="val">light</span>) { }  <span class="comment">/* mode clair */</span><br>
+          @media (prefers-reduced-motion: <span class="val">reduce</span>) { } <span class="comment">/* moins d'animations */</span><br>
+          @media (hover: <span class="val">none</span>) { }                  <span class="comment">/* écran tactile */</span><br>
+          @media print { }                             <span class="comment">/* impression */</span><br>
+          @media screen { }                            <span class="comment">/* écran uniquement */</span><br>
+          @container (min-width: <span class="val">400px</span>) { }         <span class="comment">/* container query (moderne) */</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  <!-- ===== 20. UNITÉS CSS ===== -->
+<section class="section" id="unites">
+  <div class="section-header">
+    <div class="section-num">20</div>
+    <div class="section-title-wrap">
+      <div class="section-category">Fondamentaux</div>
+      <div class="section-title">Les <span>Unités CSS</span></div>
+    </div>
+  </div>
+  <div class="prop-grid">
+
+    <div class="prop-card full">
+      <div class="prop-name">Unités absolues et relatives <span class="prop-badge badge-misc">mesures</span></div>
+      <div class="prop-desc">Les unités définissent la taille des éléments, du texte, des marges et des espacements. Bien les choisir est essentiel pour un design responsive et accessible.</div>
+      <table class="values-table">
+        <thead>
+          <tr><th>Unité</th><th>Description</th><th>Exemple</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>px</td><td>Pixel CSS, unité fixe</td><td>width: 300px;</td></tr>
+          <tr><td>%</td><td>Relatif au parent</td><td>width: 50%;</td></tr>
+          <tr><td>em</td><td>Relatif à la taille du parent</td><td>padding: 1.5em;</td></tr>
+          <tr><td>rem</td><td>Relatif à la racine html</td><td>font-size: 1rem;</td></tr>
+          <tr><td>vw</td><td>% de la largeur de la fenêtre</td><td>width: 100vw;</td></tr>
+          <tr><td>vh</td><td>% de la hauteur de la fenêtre</td><td>min-height: 100vh;</td></tr>
+          <tr><td>fr</td><td>Fraction d’espace en Grid</td><td>grid-template-columns: 1fr 2fr;</td></tr>
+          <tr><td>ch</td><td>Largeur approximative du caractère "0"</td><td>max-width: 65ch;</td></tr>
+          <tr><td>auto</td><td>Valeur calculée automatiquement</td><td>margin: 0 auto;</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="prop-card">
+      <div class="prop-name">Bonnes pratiques <span class="prop-badge badge-misc">conseil</span></div>
+      <div class="prop-desc">En pratique, on privilégie souvent <code>rem</code> pour la typographie, <code>%</code> et <code>fr</code> pour les layouts, et <code>clamp()</code> pour les tailles adaptatives.</div>
+      <div class="prop-example">
+        <span class="key">font-size</span>: <span class="val">1rem</span>;<br>
+        <span class="key">max-width</span>: <span class="val">65ch</span>;<br>
+        <span class="key">padding</span>: <span class="val">clamp(16px, 2vw, 32px)</span>;<br>
+        <span class="key">grid-template-columns</span>: <span class="val">1fr 2fr</span>;
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== 21. CENTRAGE ===== -->
+<section class="section" id="centrage">
+  <div class="section-header">
+    <div class="section-num">21</div>
+    <div class="section-title-wrap">
+      <div class="section-category">Techniques pratiques</div>
+      <div class="section-title">Techniques de <span>Centrage</span></div>
+    </div>
+  </div>
+  <div class="prop-grid">
+
+    <div class="prop-card">
+      <div class="prop-name">Centrage horizontal d’un bloc <span class="prop-badge badge-layout">layout</span></div>
+      <div class="prop-desc">Pour centrer un bloc ayant une largeur définie, on utilise souvent <code>margin: 0 auto</code>.</div>
+      <div class="prop-example">
+        .box {<br>
+        &nbsp;&nbsp;<span class="key">width</span>: <span class="val">300px</span>;<br>
+        &nbsp;&nbsp;<span class="key">margin</span>: <span class="val">0 auto</span>;<br>
+        }
+      </div>
+    </div>
+
+    <div class="prop-card">
+      <div class="prop-name">Centrage avec Flexbox <span class="prop-badge badge-layout">layout</span></div>
+      <div class="prop-desc">Méthode simple et moderne pour centrer horizontalement et verticalement.</div>
+      <div class="prop-example">
+        .parent {<br>
+        &nbsp;&nbsp;<span class="key">display</span>: <span class="val">flex</span>;<br>
+        &nbsp;&nbsp;<span class="key">justify-content</span>: <span class="val">center</span>;<br>
+        &nbsp;&nbsp;<span class="key">align-items</span>: <span class="val">center</span>;<br>
+        }
+      </div>
+    </div>
+
+    <div class="prop-card">
+      <div class="prop-name">Centrage avec Grid <span class="prop-badge badge-layout">layout</span></div>
+      <div class="prop-desc">Très pratique quand on veut un centrage total avec peu de code.</div>
+      <div class="prop-example">
+        .parent {<br>
+        &nbsp;&nbsp;<span class="key">display</span>: <span class="val">grid</span>;<br>
+        &nbsp;&nbsp;<span class="key">place-items</span>: <span class="val">center</span>;<br>
+        }
+      </div>
+    </div>
+
+    <div class="prop-card">
+      <div class="prop-name">Centrage absolu <span class="prop-badge badge-layout">position</span></div>
+      <div class="prop-desc">Technique classique pour centrer un élément positionné.</div>
+      <div class="prop-example">
+        .box {<br>
+        &nbsp;&nbsp;<span class="key">position</span>: <span class="val">absolute</span>;<br>
+        &nbsp;&nbsp;<span class="key">top</span>: <span class="val">50%</span>;<br>
+        &nbsp;&nbsp;<span class="key">left</span>: <span class="val">50%</span>;<br>
+        &nbsp;&nbsp;<span class="key">transform</span>: <span class="val">translate(-50%, -50%)</span>;<br>
+        }
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== 22. SUPPORTS ===== -->
+<section class="section" id="supports">
+  <div class="section-header">
+    <div class="section-num">22</div>
+    <div class="section-title-wrap">
+      <div class="section-category">CSS moderne</div>
+      <div class="section-title"><span>@supports</span></div>
+    </div>
+  </div>
+  <div class="prop-grid">
+
+    <div class="prop-card full">
+      <div class="prop-name">@supports <span class="prop-badge badge-misc">compatibilité</span></div>
+      <div class="prop-desc">Permet d’appliquer du CSS seulement si le navigateur supporte une propriété ou une valeur. Très utile pour les fonctionnalités modernes.</div>
+      <div class="prop-example">
+        <span class="comment">/* Si le navigateur supporte Grid */</span><br>
+        @supports (<span class="key">display</span>: <span class="val">grid</span>) {<br>
+        &nbsp;&nbsp;.layout {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="key">display</span>: <span class="val">grid</span>;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="key">grid-template-columns</span>: <span class="val">1fr 1fr</span>;<br>
+        &nbsp;&nbsp;}<br>
+        }<br><br>
+
+        <span class="comment">/* Si le navigateur supporte backdrop-filter */</span><br>
+        @supports (<span class="key">backdrop-filter</span>: <span class="val">blur(10px)</span>) {<br>
+        &nbsp;&nbsp;.glass {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="key">backdrop-filter</span>: <span class="val">blur(10px)</span>;<br>
+        &nbsp;&nbsp;}<br>
+        }<br><br>
+
+        <span class="comment">/* Négation */</span><br>
+        @supports not (<span class="key">display</span>: <span class="val">grid</span>) {<br>
+        &nbsp;&nbsp;.layout { <span class="key">display</span>: <span class="val">block</span>; }<br>
+        }
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== 23. ACCESSIBILITÉ ===== -->
+<section class="section" id="accessibilite">
+  <div class="section-header">
+    <div class="section-num">23</div>
+    <div class="section-title-wrap">
+      <div class="section-category">Bonnes pratiques</div>
+      <div class="section-title">Accessibilité <span>CSS</span></div>
+    </div>
+  </div>
+  <div class="prop-grid">
+
+    <div class="prop-card">
+      <div class="prop-name">focus-visible <span class="prop-badge badge-misc">a11y</span></div>
+      <div class="prop-desc">Toujours garder un indicateur visible au clavier pour les boutons, liens et champs.</div>
+      <div class="prop-example">
+        :focus-visible {<br>
+        &nbsp;&nbsp;<span class="key">outline</span>: <span class="val">2px solid #c9a84c</span>;<br>
+        &nbsp;&nbsp;<span class="key">outline-offset</span>: <span class="val">3px</span>;<br>
+        }
+      </div>
+    </div>
+
+    <div class="prop-card">
+      <div class="prop-name">prefers-reduced-motion <span class="prop-badge badge-misc">a11y</span></div>
+      <div class="prop-desc">Certaines personnes préfèrent réduire les animations. Il faut respecter ce réglage système.</div>
+      <div class="prop-example">
+        @media (<span class="key">prefers-reduced-motion</span>: <span class="val">reduce</span>) {<br>
+        &nbsp;&nbsp;* {<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="key">animation</span>: <span class="val">none !important</span>;<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;<span class="key">transition</span>: <span class="val">none !important</span>;<br>
+        &nbsp;&nbsp;}<br>
+        }
+      </div>
+    </div>
+
+    <div class="prop-card">
+      <div class="prop-name">Contraste & lisibilité <span class="prop-badge badge-misc">a11y</span></div>
+      <div class="prop-desc">Un bon contraste, une taille de texte lisible et des espacements corrects améliorent fortement l’accessibilité.</div>
+      <div class="prop-example">
+        <span class="key">font-size</span>: <span class="val">1rem</span>;<br>
+        <span class="key">line-height</span>: <span class="val">1.6</span>;<br>
+        <span class="key">max-width</span>: <span class="val">65ch</span>;<br>
+        <span class="key">color</span>: <span class="val">#e2e0d8</span>;<br>
+        <span class="key">background</span>: <span class="val">#0a0a0b</span>;
+      </div>
+    </div>
+
+    <div class="prop-card">
+      <div class="prop-name">Ne pas casser l’UX <span class="prop-badge badge-misc">a11y</span></div>
+      <div class="prop-desc">Évite certaines mauvaises pratiques fréquentes.</div>
+      <div class="prop-example">
+        <span class="comment">/* À éviter */</span><br>
+        <span class="key">outline</span>: <span class="val">none</span>;<br>
+        <span class="key">font-size</span>: <span class="val">10px</span>;<br>
+        <span class="key">user-select</span>: <span class="val">none</span>; <span class="comment">/* partout */</span><br><br>
+
+        <span class="comment">/* Préférable */</span><br>
+        <span class="key">outline</span>: <span class="val">2px solid #c9a84c</span>;<br>
+        <span class="key">font-size</span>: <span class="val">1rem</span>;
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+  <!-- ===== 20. DIVERS ===== -->
+  <section class="section" id="divers">
+    <div class="section-header">
+      <div class="section-num">20</div>
+      <div class="section-title-wrap">
+        <div class="section-category">Divers</div>
+        <div class="section-title">Propriétés <span>Diverses</span></div>
+      </div>
+    </div>
+    <div class="prop-grid">
+
+      <div class="prop-card">
+        <div class="prop-name">cursor <span class="prop-badge badge-misc">interface</span></div>
+        <div class="prop-desc">Définit l'apparence du curseur de la souris quand il survole un élément.</div>
+        <div class="prop-example">
+          <span class="key">cursor</span>: <span class="val">default</span>;     <span class="comment">/* curseur normal */</span><br>
+          <span class="key">cursor</span>: <span class="val">pointer</span>;     <span class="comment">/* main (liens/boutons) */</span><br>
+          <span class="key">cursor</span>: <span class="val">text</span>;        <span class="comment">/* curseur texte */</span><br>
+          <span class="key">cursor</span>: <span class="val">move</span>;        <span class="comment">/* déplacement */</span><br>
+          <span class="key">cursor</span>: <span class="val">grab</span>;        <span class="comment">/* attraper */</span><br>
+          <span class="key">cursor</span>: <span class="val">grabbing</span>;    <span class="comment">/* en train d'attraper */</span><br>
+          <span class="key">cursor</span>: <span class="val">not-allowed</span>; <span class="comment">/* interdit */</span><br>
+          <span class="key">cursor</span>: <span class="val">crosshair</span>;   <span class="comment">/* croix */</span><br>
+          <span class="key">cursor</span>: <span class="val">zoom-in</span>;     <span class="comment">/* loupe + */</span><br>
+          <span class="key">cursor</span>: <span class="val">none</span>;        <span class="comment">/* curseur invisible */</span><br>
+          <span class="key">cursor</span>: <span class="val">url('mon.cur'), pointer</span>; <span class="comment">/* curseur personnalisé */</span>
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-name">pointer-events / user-select <span class="prop-badge badge-misc">interaction</span></div>
+        <div class="prop-desc">Contrôle si un élément peut être cliqué/survolé et si son texte peut être sélectionné.</div>
+        <div class="prop-example">
+          <span class="key">pointer-events</span>: <span class="val">none</span>;  <span class="comment">/* ignore tous les clics */</span><br>
+          <span class="key">pointer-events</span>: <span class="val">auto</span>;  <span class="comment">/* comportement normal */</span><br>
+          <span class="key">pointer-events</span>: <span class="val">all</span>;   <span class="comment">/* sur SVG : toutes zones */</span><br>
+          <span class="key">user-select</span>: <span class="val">none</span>;    <span class="comment">/* texte non sélectionnable */</span><br>
+          <span class="key">user-select</span>: <span class="val">all</span>;     <span class="comment">/* tout sélectionner en 1 clic */</span><br>
+          <span class="key">user-select</span>: <span class="val">text</span>;    <span class="comment">/* sélection normale */</span>
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-name">resize / appearance <span class="prop-badge badge-misc">formulaire</span></div>
+        <div class="prop-desc"><code>resize</code> permet à l'utilisateur de redimensionner un élément. <code>appearance</code> supprime le style natif des éléments de formulaire.</div>
+        <div class="prop-example">
+          <span class="key">resize</span>: <span class="val">none</span>;        <span class="comment">/* pas de redimensionnement */</span><br>
+          <span class="key">resize</span>: <span class="val">both</span>;        <span class="comment">/* horizontal et vertical */</span><br>
+          <span class="key">resize</span>: <span class="val">horizontal</span>;  <span class="comment">/* seulement horizontal */</span><br>
+          <span class="key">resize</span>: <span class="val">vertical</span>;    <span class="comment">/* seulement vertical */</span><br>
+          <span class="key">appearance</span>: <span class="val">none</span>;    <span class="comment">/* retire le style natif */</span>
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-name">scroll-behavior / scroll-snap <span class="prop-badge badge-misc">défilement</span></div>
+        <div class="prop-desc">Contrôle le comportement du défilement et permet de créer des snaps de scroll.</div>
+        <div class="prop-example">
+          <span class="key">scroll-behavior</span>: <span class="val">smooth</span>;   <span class="comment">/* défilement fluide */</span><br>
+          <span class="key">scroll-behavior</span>: <span class="val">auto</span>;     <span class="comment">/* instantané */</span><br>
+          <span class="comment">/* Sur le conteneur */</span><br>
+          <span class="key">scroll-snap-type</span>: <span class="val">x mandatory</span>;  <span class="comment">/* snap horizontal */</span><br>
+          <span class="key">scroll-snap-type</span>: <span class="val">y proximity</span>;<br>
+          <span class="comment">/* Sur les enfants */</span><br>
+          <span class="key">scroll-snap-align</span>: <span class="val">start | center | end</span>;
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-name">object-fit / object-position <span class="prop-badge badge-misc">médias</span></div>
+        <div class="prop-desc">Contrôle comment une image ou vidéo s'adapte à son conteneur (comme background-size mais pour les balises img/video).</div>
+        <div class="prop-example">
+          <span class="key">object-fit</span>: <span class="val">fill</span>;     <span class="comment">/* remplit (défaut, peut déformer) */</span><br>
+          <span class="key">object-fit</span>: <span class="val">cover</span>;    <span class="comment">/* couvre tout, peut rogner */</span><br>
+          <span class="key">object-fit</span>: <span class="val">contain</span>;  <span class="comment">/* tout visible, peut laisser vide */</span><br>
+          <span class="key">object-fit</span>: <span class="val">none</span>;     <span class="comment">/* taille réelle */</span><br>
+          <span class="key">object-fit</span>: <span class="val">scale-down</span>; <span class="comment">/* le plus petit entre none et contain */</span><br>
+          <span class="key">object-position</span>: <span class="val">center</span>;<br>
+          <span class="key">object-position</span>: <span class="val">top right</span>;
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-name">will-change / contain <span class="prop-badge badge-misc">performance</span></div>
+        <div class="prop-desc">Optimisations de performance. Informe le navigateur des propriétés qui vont changer, permettant une accélération matérielle anticipée.</div>
+        <div class="prop-example">
+          <span class="key">will-change</span>: <span class="val">transform</span>;      <span class="comment">/* prépare GPU */</span><br>
+          <span class="key">will-change</span>: <span class="val">opacity, transform</span>;<br>
+          <span class="key">will-change</span>: <span class="val">auto</span>;            <span class="comment">/* désactiver */</span><br>
+          <span class="key">contain</span>: <span class="val">layout</span>;            <span class="comment">/* isole le layout */</span><br>
+          <span class="key">contain</span>: <span class="val">paint</span>;             <span class="comment">/* isole le rendu visuel */</span><br>
+          <span class="key">contain</span>: <span class="val">strict</span>;            <span class="comment">/* toutes les contenances */</span>
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-name">aspect-ratio <span class="prop-badge badge-misc">dimensions</span></div>
+        <div class="prop-desc">Définit le ratio largeur/hauteur d'un élément. Très utile pour les iframes, vidéos et images responsive.</div>
+        <div class="prop-example">
+          <span class="key">aspect-ratio</span>: <span class="val">1 / 1</span>;    <span class="comment">/* carré */</span><br>
+          <span class="key">aspect-ratio</span>: <span class="val">16 / 9</span>;   <span class="comment">/* vidéo */</span><br>
+          <span class="key">aspect-ratio</span>: <span class="val">4 / 3</span>;    <span class="comment">/* photo classique */</span><br>
+          <span class="key">aspect-ratio</span>: <span class="val">auto</span>;      <span class="comment">/* ratio intrinsèque */</span>
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-name">@import / @font-face / @layer <span class="prop-badge badge-misc">règles @</span></div>
+        <div class="prop-desc">Règles "at" CSS pour importer des fichiers, charger des polices personnalisées et organiser les couches de styles.</div>
+        <div class="prop-example">
+          <span class="comment">/* Importer une feuille de style */</span><br>
+          @import <span class="val">url('styles.css')</span>;<br><br>
+          <span class="comment">/* Charger une police */</span><br>
+          @font-face {<br>
+          &nbsp;&nbsp;<span class="key">font-family</span>: <span class="val">'MaPolice'</span>;<br>
+          &nbsp;&nbsp;<span class="key">src</span>: <span class="val">url('police.woff2') format('woff2')</span>;<br>
+          &nbsp;&nbsp;<span class="key">font-display</span>: <span class="val">swap</span>;<br>
+          }<br><br>
+          <span class="comment">/* Couches de cascade (CSS Layers) */</span><br>
+          @layer base, components, utilities;<br>
+          @layer <span class="val">base</span> { h1 { <span class="key">font-size</span>: <span class="val">2rem</span>; } }
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-name">calc() / min() / max() / clamp() <span class="prop-badge badge-misc">fonctions</span></div>
+        <div class="prop-desc">Fonctions CSS pour calculer des valeurs dynamiquement. Permettent de mélanger des unités différentes.</div>
+        <div class="prop-example">
+          <span class="key">width</span>: <span class="val">calc(100% - 32px)</span>;         <span class="comment">/* soustraction */</span><br>
+          <span class="key">width</span>: <span class="val">calc(var(--col) * 3 + 16px)</span>; <span class="comment">/* avec variables */</span><br>
+          <span class="key">font-size</span>: <span class="val">min(24px, 3vw)</span>;       <span class="comment">/* le plus petit */</span><br>
+          <span class="key">font-size</span>: <span class="val">max(16px, 1.5vw)</span>;       <span class="comment">/* le plus grand */</span><br>
+          <span class="key">font-size</span>: <span class="val">clamp(14px, 2vw, 22px)</span>; <span class="comment">/* entre min et max */</span>
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-name">list-style <span class="prop-badge badge-misc">listes</span></div>
+        <div class="prop-desc">Contrôle l'apparence des listes (ul, ol) et de leurs puces.</div>
+        <div class="prop-example">
+          <span class="key">list-style</span>: <span class="val">none</span>;               <span class="comment">/* supprime les puces */</span><br>
+          <span class="key">list-style-type</span>: <span class="val">disc</span>;         <span class="comment">/* • ronde (défaut) */</span><br>
+          <span class="key">list-style-type</span>: <span class="val">circle</span>;       <span class="comment">/* ○ vide */</span><br>
+          <span class="key">list-style-type</span>: <span class="val">square</span>;       <span class="comment">/* ■ carré */</span><br>
+          <span class="key">list-style-type</span>: <span class="val">decimal</span>;      <span class="comment">/* 1, 2, 3... */</span><br>
+          <span class="key">list-style-type</span>: <span class="val">lower-alpha</span>;  <span class="comment">/* a, b, c... */</span><br>
+          <span class="key">list-style-position</span>: <span class="val">inside | outside</span>;<br>
+          <span class="key">list-style-image</span>: <span class="val">url('puce.svg')</span>;
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-name">table-layout / border-collapse / caption-side <span class="prop-badge badge-misc">tableaux</span></div>
+        <div class="prop-desc">Propriétés spécifiques aux tableaux HTML.</div>
+        <div class="prop-example">
+          <span class="key">table-layout</span>: <span class="val">auto | fixed</span>; <span class="comment">/* fixed = colonnes égales */</span><br>
+          <span class="key">border-collapse</span>: <span class="val">collapse</span>;     <span class="comment">/* fusionne les bordures */</span><br>
+          <span class="key">border-collapse</span>: <span class="val">separate</span>;     <span class="comment">/* bordures séparées */</span><br>
+          <span class="key">border-spacing</span>: <span class="val">4px 8px</span>;      <span class="comment">/* espace entre cellules */</span><br>
+          <span class="key">caption-side</span>: <span class="val">top | bottom</span>;   <span class="comment">/* position du caption */</span><br>
+          <span class="key">empty-cells</span>: <span class="val">show | hide</span>;    <span class="comment">/* cellules vides */</span><br>
+          <span class="key">vertical-align</span>: <span class="val">top | middle | bottom | baseline</span>;
+        </div>
+      </div>
+
+      <div class="prop-card">
+        <div class="prop-name">accent-color / color-scheme <span class="prop-badge badge-misc">thème</span></div>
+        <div class="prop-desc">Propriétés modernes pour thématiser les éléments de formulaire natifs et indiquer le schéma de couleur.</div>
+        <div class="prop-example">
+          <span class="key">accent-color</span>: <span class="val">#c9a84c</span>;  <span class="comment">/* couleur des checkbox, radio, range */</span><br>
+          <span class="key">accent-color</span>: <span class="val">auto</span>;       <span class="comment">/* utilise la couleur du système */</span><br>
+          <span class="key">color-scheme</span>: <span class="val">dark</span>;        <span class="comment">/* signale un thème sombre */</span><br>
+          <span class="key">color-scheme</span>: <span class="val">light dark</span>;   <span class="comment">/* supporte les deux */</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<a href="#" class="scroll-top" title="Retour en haut">↑</a>
+
+</body>
+</html>

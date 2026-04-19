@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeMaster — Tous les Cours de Programmation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-void: #050510;
+  --bg-card: rgba(12, 12, 30, 0.55);
+  --glass-border: rgba(255,255,255,0.06);
+  --text-primary: #e8e8f4;
+  --text-muted: #8888aa;
+  --text-dim: #555570;
+  --cyan: #00f0ff;
+  --magenta: #ff00e5;
+  --violet: #a855f7;
+}
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Exo 2', sans-serif;
+  background: var(--bg-void);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ══════ BG ══════ */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 1100px 700px at 30% 20%, rgba(0,240,255,0.06), transparent),
+    radial-gradient(ellipse 900px 600px at 70% 70%, rgba(255,0,229,0.05), transparent),
+    radial-gradient(ellipse 600px 500px at 50% 50%, rgba(168,85,247,0.04), transparent);
+}
+.grid-bg {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(0,240,255,0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,240,255,0.015) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black, transparent);
+}
+.scanline {
+  position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.025) 2px, rgba(0,0,0,0.025) 4px);
+}
+.particles { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.particle {
+  position: absolute; width: 2px; height: 2px; border-radius: 50%;
+  animation: floatUp linear infinite; opacity: 0;
+}
+@keyframes floatUp {
+  0%  { transform: translateY(100vh) scale(0); opacity: 0; }
+  10% { opacity: 0.8; }
+  90% { opacity: 0.8; }
+  100%{ transform: translateY(-10vh) scale(1); opacity: 0; }
+}
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg-void); }
+::-webkit-scrollbar-thumb { background: var(--cyan); border-radius: 3px; }
+
+/* ══════ WRAPPER ══════ */
+.wrapper { position: relative; z-index: 2; max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+
+/* ══════ HERO ══════ */
+.hero { text-align: center; padding: 5rem 0 3rem; position: relative; }
+.hero::after {
+  content: ''; position: absolute; bottom: 0; left: 10%; right: 10%; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0,240,255,0.2), rgba(255,0,229,0.2), transparent);
+}
+.hero .logo { font-size: 3rem; margin-bottom: 0.8rem; display: block; animation: pulseGlow 3s ease-in-out infinite alternate; }
+@keyframes pulseGlow {
+  from { filter: drop-shadow(0 0 8px rgba(0,240,255,0.3)); }
+  to   { filter: drop-shadow(0 0 25px rgba(0,240,255,0.6)); }
+}
+.hero h1 {
+  font-family: 'Orbitron', monospace;
+  font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 900;
+  letter-spacing: 5px; line-height: 1.2; margin-bottom: 0.5rem;
+  background: linear-gradient(135deg, var(--cyan), #fff 40%, var(--magenta) 70%, var(--violet));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  animation: titleReveal 1s ease both;
+}
+@keyframes titleReveal {
+  from { opacity: 0; transform: translateY(20px); letter-spacing: 18px; }
+  to   { opacity: 1; transform: translateY(0); letter-spacing: 5px; }
+}
+.hero .tagline {
+  font-size: clamp(0.8rem, 1.8vw, 1rem); color: var(--text-muted);
+  letter-spacing: 3px; text-transform: uppercase; font-weight: 300;
+  animation: fadeIn 1s ease 0.3s both;
+}
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.hero .stats {
+  display: flex; justify-content: center; gap: 2.5rem; margin-top: 2rem;
+  animation: fadeIn 1s ease 0.5s both; flex-wrap: wrap;
+}
+.stat-num { font-family: 'Orbitron', monospace; font-size: 1.6rem; font-weight: 900; color: var(--cyan); }
+.stat-label { font-size: 0.65rem; color: var(--text-dim); letter-spacing: 2px; text-transform: uppercase; margin-top: 0.15rem; }
+
+/* ══════ GRID ══════ */
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+  padding: 2.5rem 0 5rem;
+}
+
+/* ══════ CARD ══════ */
+.card {
+  position: relative;
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  padding: 1.8rem 1.6rem 1.6rem;
+  text-decoration: none;
+  color: var(--text-primary);
+  overflow: hidden;
+  transition: transform var(--transition, 0.4s), box-shadow 0.4s, border-color 0.4s;
+  animation: cardIn 0.6s ease both;
+  display: flex; flex-direction: column;
+}
+.card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--accent);
+  opacity: 0.8;
+  transition: opacity 0.3s, height 0.3s;
+}
+.card::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 0%, var(--glow), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+.card:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: var(--accent-dim);
+  box-shadow: 0 20px 60px var(--glow);
+}
+.card:hover::before { height: 4px; opacity: 1; }
+.card:hover::after { opacity: 1; }
+.card:hover .card-icon { transform: scale(1.15); }
+.card:hover .card-arrow { transform: translateX(4px); opacity: 1; }
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.card-icon {
+  font-size: 2.4rem;
+  margin-bottom: 0.8rem;
+  transition: transform 0.3s;
+  filter: drop-shadow(0 0 8px var(--glow));
+}
+.card-title {
+  font-family: 'Orbitron', monospace;
+  font-size: 1rem; font-weight: 900;
+  letter-spacing: 1px;
+  margin-bottom: 0.4rem;
+  background: linear-gradient(90deg, var(--accent), var(--text-primary));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.card-desc {
+  font-size: 0.82rem; color: var(--text-muted); line-height: 1.6;
+  flex: 1;
+}
+.card-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: 1.2rem; padding-top: 0.8rem;
+  border-top: 1px solid rgba(255,255,255,0.04);
+}
+.card-tag {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.6rem; letter-spacing: 1px;
+  padding: 0.25rem 0.6rem; border-radius: 6px;
+  background: rgba(255,255,255,0.04);
+  color: var(--accent);
+  border: 1px solid var(--accent-dim);
+  text-transform: uppercase;
+}
+.card-arrow {
+  font-size: 1rem; color: var(--accent);
+  opacity: 0.5; transition: transform 0.3s, opacity 0.3s;
+}
+
+/* ══════ PER-LANGUAGE COLORS ══════ */
+.card--c       { --accent: #00599C; --accent-dim: rgba(0,89,156,0.2); --glow: rgba(0,89,156,0.08); }
+.card--java    { --accent: #f89820; --accent-dim: rgba(248,152,32,0.2); --glow: rgba(248,152,32,0.08); }
+.card--js      { --accent: #f7df1e; --accent-dim: rgba(247,223,30,0.2); --glow: rgba(247,223,30,0.08); }
+.card--php     { --accent: #8892BF; --accent-dim: rgba(136,146,191,0.2); --glow: rgba(136,146,191,0.08); }
+.card--asm     { --accent: #ff3333; --accent-dim: rgba(255,51,51,0.2); --glow: rgba(255,51,51,0.08); }
+.card--html    { --accent: #E44D26; --accent-dim: rgba(228,77,38,0.2); --glow: rgba(228,77,38,0.08); }
+.card--css     { --accent: #2965f1; --accent-dim: rgba(41,101,241,0.2); --glow: rgba(41,101,241,0.08); }
+.card--tf      { --accent: #FF6F00; --accent-dim: rgba(255,111,0,0.2); --glow: rgba(255,111,0,0.08); }
+.card--python  { --accent: #3776AB; --accent-dim: rgba(55,118,171,0.2); --glow: rgba(55,118,171,0.08); }
+.card--ts { --accent: #3178C6; --accent-dim: rgba(49,120,198,0.2); --glow: rgba(49,120,198,0.08); }
+.card--angular { --accent: #dd3344; --accent-dim: rgba(221,51,68,0.2); --glow: rgba(221,51,68,0.08); }
+
+.card--git { --accent: #f05032; --accent-dim: rgba(240,80,50,0.2); --glow: rgba(240,80,50,0.08); }
+
+.card--security { --accent: #00ff41; --accent-dim: rgba(0,255,65,0.2); --glow: rgba(0,255,65,0.08); }
+
+.card--react { --accent: #61dafb; --accent-dim: rgba(97,218,251,0.2); --glow: rgba(97,218,251,0.08); }
+.card--rxjs { --accent: #b725d6; --accent-dim: rgba(183,37,214,0.2); --glow: rgba(183,37,214,0.08); }
+
+
+/* ══════ FOOTER ══════ */
+.footer {
+  text-align: center; padding: 2rem 0 3rem;
+  font-size: 0.75rem; color: var(--text-dim);
+  border-top: 1px solid rgba(255,255,255,0.03);
+}
+.footer a { color: var(--cyan); text-decoration: none; }
+.footer a:hover { text-decoration: underline; }
+
+/* ══════ RESPONSIVE ══════ */
+@media (max-width: 600px) {
+  .hero { padding: 3.5rem 0 2rem; }
+  .hero .logo { font-size: 2.2rem; }
+  .courses-grid { grid-template-columns: 1fr; gap: 1.2rem; }
+  .hero .stats { gap: 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+<div class="scanline"></div>
+<div class="particles" id="particles"></div>
+
+<div class="wrapper">
+
+  <!-- HERO -->
+  <section class="hero">
+    <span class="logo">🧬</span>
+    <h1>CodeMaster</h1>
+    <p class="tagline">Cours de programmation complets — De A à Z</p>
+    <div class="stats">
+      <div><div class="stat-num">10</div><div class="stat-label">Langages</div></div>
+      <div><div class="stat-num">200+</div><div class="stat-label">Chapitres</div></div>
+      <div><div class="stat-num">∞</div><div class="stat-label">Exemples de code</div></div>
+    </div>
+  </section>
+
+  <!-- COURSES GRID -->
+  <div class="courses-grid">
+
+    <!-- C -->
+    <a href="cours-langage-c.html" class="card card--c" style="animation-delay:0.05s">
+      <div class="card-icon">⚙️</div>
+      <div class="card-title">Langage C</div>
+      <div class="card-desc">Le fondement de la programmation système. Pointeurs, mémoire, structures, fichiers et compilation.</div>
+      <div class="card-footer">
+        <span class="card-tag">Bas niveau</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <!-- Java -->
+    <a href="cours-java.html" class="card card--java" style="animation-delay:0.1s">
+      <div class="card-icon">☕</div>
+      <div class="card-title">Java</div>
+      <div class="card-desc">POO complète, collections, streams, threads, JDBC et bonnes pratiques SOLID.</div>
+      <div class="card-footer">
+        <span class="card-tag">Orienté objet</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+<!-- Python -->
+<a href="python.html" class="card card--python" style="animation-delay:0.45s">
+  <div class="card-icon">🐍</div>
+  <div class="card-title">Python</div>
+  <div class="card-desc">Syntaxe claire, listes, dictionnaires, POO, fichiers, modules, décorateurs, async et data science.</div>
+  <div class="card-footer">
+    <span class="card-tag">Polyvalent</span>
+    <span class="card-arrow">→</span>
+  </div>
+</a>
+    <!-- JavaScript -->
+    <a href="cours-javascript.html" class="card card--js" style="animation-delay:0.15s">
+      <div class="card-icon">⚡</div>
+      <div class="card-title">JavaScript</div>
+      <div class="card-desc">ES6+, DOM, async/await, Fetch, closures, prototypes, modules et Web Workers.</div>
+      <div class="card-footer">
+        <span class="card-tag">Full-stack</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <!-- PHP -->
+    <a href="cours-php.html" class="card card--php" style="animation-delay:0.2s">
+      <div class="card-icon">🐘</div>
+      <div class="card-title">PHP</div>
+      <div class="card-desc">PHP 8+, PDO, sessions, API REST, sécurité, Composer, namespaces et enums.</div>
+      <div class="card-footer">
+        <span class="card-tag">Back-end web</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <!-- Assembleur -->
+    <a href="cours-assembleur.html" class="card card--asm" style="animation-delay:0.25s">
+      <div class="card-icon">🔧</div>
+      <div class="card-title">Assembleur</div>
+      <div class="card-desc">x86-64 NASM, registres, pile, syscalls, SIMD, interfaçage C et optimisation.</div>
+      <div class="card-footer">
+        <span class="card-tag">Matériel</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <!-- HTML -->
+    <a href="cours-langage-html.html" class="card card--html" style="animation-delay:0.3s">
+      <div class="card-icon">🌐</div>
+      <div class="card-title">HTML</div>
+      <div class="card-desc">Structure sémantique, formulaires, médias, accessibilité, SEO et bonnes pratiques HTML5.</div>
+      <div class="card-footer">
+        <span class="card-tag">Structure web</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <!-- CSS -->
+    <a href="cours-css-complet.html" class="card card--css" style="animation-delay:0.35s">
+      <div class="card-icon">🎨</div>
+      <div class="card-title">CSS</div>
+      <div class="card-desc">Flexbox, Grid, animations, variables, responsive design, pseudo-éléments et transitions.</div>
+      <div class="card-footer">
+        <span class="card-tag">Design web</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+    <!-- TypeScript -->
+<a href="cours-typescript.html" class="card card--ts" style="animation-delay:0.5s">
+  <div class="card-icon">🔷</div>
+  <div class="card-title">TypeScript</div>
+  <div class="card-desc">Types, interfaces, generics, utility types, mapped types, décorateurs et intégration React/Node.</div>
+  <div class="card-footer">
+    <span class="card-tag">JavaScript typé</span>
+    <span class="card-arrow">→</span>
+  </div>
+</a>
+    <!-- TensorFlow.js -->
+    <a href="tensorflow-guide.html" class="card card--tf" style="animation-delay:0.4s">
+      <div class="card-icon">🧠</div>
+      <div class="card-title">TensorFlow.js</div>
+      <div class="card-desc">Machine learning dans le navigateur. Tensors, modèles, entraînement, transfer learning et prédictions.</div>
+      <div class="card-footer">
+        <span class="card-tag">Intelligence artificielle</span>
+        <span class="card-arrow">→</span>
+      </div>
+    </a>
+
+    <!-- Angular -->
+<a href="cours-angular.html" class="card card--angular" style="animation-delay:0.55s">
+  <div class="card-icon">🅰️</div>
+  <div class="card-title">Angular</div>
+  <div class="card-desc">Composants, routing, services, DI, Reactive Forms, RxJS, Signals, SSR et lazy loading.</div>
+  <div class="card-footer">
+    <span class="card-tag">Framework front-end</span>
+    <span class="card-arrow">→</span>
+  </div>
+</a>
+
+<!-- RxJS -->
+<a href="cours-rxjs.html" class="card card--rxjs" style="animation-delay:0.75s">
+  <div class="card-icon">🌊</div>
+  <div class="card-title">RxJS</div>
+  <div class="card-desc">Observables, opérateurs, Subjects, switchMap, debounce, WebSocket, polling et cas pratiques.</div>
+  <div class="card-footer">
+    <span class="card-tag">Programmation réactive</span>
+    <span class="card-arrow">→</span>
+  </div>
+</a>
+
+<!-- React -->
+<a href="cours-react.html" class="card card--react" style="animation-delay:0.7s">
+  <div class="card-icon">⚛️</div>
+  <div class="card-title">React</div>
+  <div class="card-desc">Composants, hooks, state, useEffect, React Router, Zustand, Next.js, TypeScript et testing.</div>
+  <div class="card-footer">
+    <span class="card-tag">Bibliothèque UI</span>
+    <span class="card-arrow">→</span>
+  </div>
+</a>
+
+
+<!-- Git & GitHub -->
+<a href="cours-git.html" class="card card--git" style="animation-delay:0.6s">
+  <div class="card-icon">🔀</div>
+  <div class="card-title">Git & GitHub</div>
+  <div class="card-desc">Versionning, branches, merge, rebase, Pull Requests, CI/CD, et cheat sheet complète des commandes.</div>
+  <div class="card-footer">
+    <span class="card-tag">Versionning</span>
+    <span class="card-arrow">→</span>
+  </div>
+</a>
+
+<!-- Cybersécurité -->
+<a href="cours-cybersecurite.html" class="card card--security" style="animation-delay:0.65s">
+  <div class="card-icon">🛡️</div>
+  <div class="card-title">Cybersécurité</div>
+  <div class="card-desc">Injections SQL/XSS, mots de passe, CSRF, CORS, JWT, headers, DevSecOps et checklist complète.</div>
+  <div class="card-footer">
+    <span class="card-tag">Sécurité du code</span>
+    <span class="card-arrow">→</span>
+  </div>
+</a>
+
+<a href="kaliLinux.html" class="card card--security" style="animation-delay:0.65s">
+  <div class="card-icon">🛡️</div>
+  <div class="card-title">Kali Linux</div>
+  <div class="card-desc">Kali Linux
+Le Guide Complet
+
+42 sections couvrant web, WiFi, cracking, exploitation, OSINT, 
+Active Directory, forensics, cloud — de la reconnaissance au rapport final.</div>
+  <div class="card-footer">
+    <span class="card-tag">cybersécurité</span>
+    <span class="card-arrow">→</span>
+  </div>
+</a>
+
+<a href="siteZerotoHero.html" class="card card--security" style="animation-delay:0.65s">
+  <div class="card-icon">🌐</div>
+  <div class="card-title">web</div>
+  <div class="card-desc">De Zéro à Héros
+en Développement Web.Maîtrise HTML, CSS et JavaScript de A à Z. Apprends à construire ton premier site web responsive avec menu burger, dark mode et animations.</div>
+  <div class="card-footer">
+    <span class="card-tag">premiere page web</span>
+    <span class="card-arrow">→</span>
+  </div>
+</a>
+
+<a href="siteVitrine.html" class="card card--security" style="animation-delay:0.65s">
+  <div class="card-icon">🌐</div>
+  <div class="card-title">Créer un Site Vitrine
+de A à Z</div>
+  <div class="card-desc">Créer un Site Vitrine
+de A à Z Version complète regroupée : cours patché fonctionnel + annexes HTML, CSS et JavaScript du cours original OhMyCode.</div>
+  <div class="card-footer">
+    <span class="card-tag">premiere page web</span>
+    <span class="card-arrow">→</span>
+  </div>
+</a>
+
+<a href="deZeroAHero.html" class="card card--security" style="animation-delay:0.65s">
+  <div class="card-icon">🌐</div>
+  <div class="card-title">Créer un site web
+de zéro à hero</div>
+  <div class="card-desc">Apprends la structure HTML, le style CSS, le responsive, les animations 
+    et le JavaScript — chaque exemple avec ses onglets HTML · CSS · JS · Résultat</div>
+  <div class="card-footer">
+    <span class="card-tag">Tutoriel complet — HTML · CSS · JS</span>
+    <span class="card-arrow">→</span>
+  </div>
+</a>
+
+<a href="maitriserDom.html" class="card card--security" style="animation-delay:0.65s">
+  <div class="card-icon">🎨</div>
+  <div class="card-title">Maîtrisez le Web avec Dom,css,js</div>
+  <div class="card-desc">Un cours structuré, illustré et interactif pour comprendre les trois 
+    piliers du développement web frontend —
+     de la manipulation du DOM aux animations CSS en passant par JavaScript moderne.</div>
+  <div class="card-footer">
+    <span class="card-tag">manipulation Dom css js</span>
+    <span class="card-arrow">→</span>
+  </div>
+</a>
+
+<a href="elementsCss.html" class="card card--security" style="animation-delay:0.65s">
+  <div class="card-icon">🎨</div>
+  <div class="card-title">Tous les éléments
+CSS expliqués</div>
+  <div class="card-desc">Une référence complète de toutes les propriétés CSS, 
+    organisée par catégorie, avec des exemples concrets et des explications en français.</div>
+  <div class="card-footer">
+    <span class="card-tag">Tous les éléments
+CSS expliqués</span>
+    <span class="card-arrow">→</span>
+  </div>
+</a>
+
+<a href="animationCss.html" class="card card--security" style="animation-delay:0.65s">
+  <div class="card-icon">🎨</div>
+  <div class="card-title">Animations, Glassmorphism
+& 3D sur le Web</div>
+  <div class="card-desc">Maîtrisez les effets visuels modernes : transitions avancées,
+     glassmorphism, transforms 3D, Canvas 2D et Three.js — de zéro à expert.</div>
+  <div class="card-footer">
+    <span class="card-tag">Animations, Glassmorphism</span>
+    <span class="card-arrow">→</span>
+  </div>
+</a>
+
+<a href="linuxWindowsShh.html" class="card card--security" style="animation-delay:0.65s">
+  <div class="card-icon">⚙️</div>
+  <div class="card-title">Linux · Windows · SSH</div>
+  <div class="card-desc">Aide-mémoire complet des commandes essentielles en terminal.
+Cliquez sur une commande pour la copier.</div>
+  <div class="card-footer">
+    <span class="card-tag">Linux ,Windows — Navigation & Fichiers</span>
+    <span class="card-arrow">→</span>
+  </div>
+</a>
+
+<a href="ZeroAExpertJs.html" class="card card--security" style="animation-delay:0.65s">
+  <div class="card-icon">⚡</div>
+  <div class="card-title">Maîtriser JavaScript
+de zéro à expert</div>
+  <div class="card-desc">Le cours le plus complet en français — variables, DOM, async/await, POO,
+     design patterns, TypeScript et bien plus. Chaque notion expliquée avec du code réel.</div>
+  <div class="card-footer">
+    <span class="card-tag">// Cours complet</span>
+    <span class="card-arrow">→</span>
+  </div>
+</a>
+
+<a href="CSSMasterclass.html" class="card card--security" style="animation-delay:0.65s">
+  <div class="card-icon">🎨</div>
+  <div class="card-title">CSS Masterclass
+Du Débutant au Pro</div>
+  <div class="card-desc">Maîtrisez chaque propriété CSS, des fondamentaux aux techniques avancées :
+     Variables, Flexbox, Grid, Animations, Glassmorphism et plus encore. </div>
+  <div class="card-footer">
+    <span class="card-tag">COURS COMPLET • DÉBUTANT → EXPERT</span>
+    <span class="card-arrow">→</span>
+  </div>
+</a>
+
+<a href="AgentIALocal.html" class="card card--security" style="animation-delay:0.65s">
+  <div class="card-icon">⚙️</div>
+  <div class="card-title">Agent IA Local
+Accessible à Distance</div>
+  <div class="card-desc">Construire un agent IA avec Ollama sur ton PC, déployé via VPS + tunnel SSH — zéro coût d'API </div>
+  <div class="card-footer">
+    <span class="card-tag">// Tutoriel Complet</span>
+    <span class="card-arrow">→</span>
+  </div>
+</a>
+
+<a href="calculsLearning.html" class="card card--security" style="animation-delay:0.65s">
+  <div class="card-icon">⚙️</div>
+  <div class="card-title">Les calculs du Machine Learning</div>
+  <div class="card-desc">Les calculs du Machine  Learning De la représentation des données à la prédiction — les maths au cœur de TensorFlow.js.  </div>
+  <div class="card-footer">
+    <span class="card-tag">//  Cours théorique complet</span>
+    <span class="card-arrow">→</span>
+  </div>
+</a>
+
+<a href="ModernWeb.html" class="card card--security" style="animation-delay:0.65s">
+  <div class="card-icon">🌐</div>
+  <div class="card-title">Code the Modern Web</div>
+  <div class="card-desc">JavaScript · TypeScript · React · Angular — du fondamental à l'architecture.</div>
+  <div class="card-footer">
+    <span class="card-tag">// Frontend Mastery · Série complète</span>
+    <span class="card-arrow">→</span>
+  </div>
+</a>
+
+<a href="ApprendreHTMLCSS.html" class="card card--security" style="animation-delay:0.65s">
+  <div class="card-icon">🌐</div>
+  <div class="card-title">Apprendre
+HTML & CSS</div>
+  <div class="card-desc">De zéro à une mise en page moderne. 
+    Chaque concept est illustré avec du code commenté et des exercices pratiques.</div>
+  <div class="card-footer">
+    <span class="card-tag">// Cours complet</span>
+    <span class="card-arrow">→</span>
+  </div>
+</a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>CodeVault © 2025 — Propulsé par <a href="#">JLQDeveloppement</a></p>
+    <p style="margin-top:0.3rem;">Cours complets de A à Z avec coloration syntaxique & navigation interactive</p>
+  </footer>
+
+</div>
+
+<script>
+// Particles
+const container = document.getElementById('particles');
+const colors = ['#00f0ff', '#ff00e5', '#a855f7', '#39ff14', '#f7df1e', '#ff3333', '#4488ff'];
+for (let i = 0; i < 40; i++) {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  p.style.left = Math.random() * 100 + '%';
+  p.style.background = colors[Math.floor(Math.random() * colors.length)];
+  p.style.animationDuration = (8 + Math.random() * 15) + 's';
+  p.style.animationDelay = (Math.random() * 10) + 's';
+  p.style.width = p.style.height = (1.5 + Math.random() * 2.5) + 'px';
+  container.appendChild(p);
+}
+
+// Stagger card animations on scroll
+const cards = document.querySelectorAll('.card');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.animationPlayState = 'running';
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+cards.forEach(c => {
+  c.style.animationPlayState = 'paused';
+  observer.observe(c);
+});
+</script>
+
+</body>
+</html>
